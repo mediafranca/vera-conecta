@@ -6,10 +6,10 @@ vive en Internet. Vera Desktop abre una conexión saliente hacia un relay
 compartido de MediaFranca; la persona no instala Cloudflare, no compra un
 dominio, no abre puertos y no publica su biblioteca.
 
-> La documentación canónica para personas estará en
-> [VERA Conecta](https://vera.mediafranca.net/vera-conecta/). Mientras esa página
-> termina de publicarse, este repositorio conserva el contrato técnico y el
-> estado comprobable de la implementación.
+> La documentación canónica para personas se prepara en
+> [VERA Conecta](https://vera.mediafranca.net/vera-conecta/). Este repositorio
+> conserva el contrato técnico, la guía operativa y el estado comprobable de la
+> implementación hasta que esa página sea publicada por la persona propietaria.
 
 ```mermaid
 flowchart LR
@@ -51,9 +51,10 @@ desconectar los demás.
 
 ## Estado comprobado
 
-El relay tiene un **staging público operativo** en
-`https://vera-conecta-staging.mediafranca.workers.dev`. Producción todavía no
-está desplegada y `conecta.mediafranca.net` no debe anunciarse como disponible.
+El relay opera en producción en
+[`https://conecta.mediafranca.net`](https://conecta.mediafranca.net); su
+`/health` responde con el protocolo 1. El staging permanece separado en
+`https://vera-conecta-staging.mediafranca.workers.dev`.
 
 - emparejamiento de una instalación y WebSocket saliente hibernable;
 - endpoint MCP remoto por instalación;
@@ -62,23 +63,20 @@ está desplegada y `conecta.mediafranca.net` no debe anunciarse como disponible.
 - interfaz Desktop para activar Conecta, autorizar, listar y revocar clientes;
 - paso extremo a extremo cliente → relay → Desktop → MCP local → Vera;
 - canal estrecho para Vera Clip, separado del acceso MCP general;
-- 57 pruebas del relay y el empaquetado completo de Vera Desktop verificados.
+- 58 pruebas del relay y el empaquetado completo de Vera Desktop verificados.
 
-El 6 de octubre de 2026 se probó staging con dos instalaciones Vera efímeras:
+El recorrido productivo se verificó con dos instalaciones Vera efímeras:
 emparejamiento, WebSocket saliente, lectura MCP real, aislamiento, revocación,
-desconexión y reconexión. La prueba descubrió y corrigió en Vera la integración
-de la puerta MCP local; esa corrección debe publicarse junto con una versión de
-Desktop antes del piloto.
+desconexión y reconexión. El corpus permaneció local y las instalaciones de
+prueba fueron revocadas.
 
-Todavía faltan la integración protegida de ambos repositorios, el despliegue y
-la prueba externa contra `conecta.mediafranca.net`, OAuth 2.1, streaming HTTP
-completo y las puertas de seguridad de la beta.
+Todavía faltan OAuth 2.1, streaming HTTP completo, la prueba con una instalación
+persistente de otra persona y las puertas de seguridad de la beta.
 
 ### Compatibilidad prevista
 
-- **Claude con cabecera fija:** el piloto bearer ya está implementado; será
-  utilizable cuando el relay y una versión de Vera que incluya el conector estén
-  publicados.
+- **Claude con cabecera fija:** el piloto bearer está implementado y publicado;
+  requiere Vera Desktop 0.6.11 o posterior.
 - **ChatGPT:** requiere el flujo OAuth 2.1 del hito M4; todavía no se ofrece como
   conexión de usuario final.
 - **Otros clientes MCP:** dependerá de que admitan MCP remoto con bearer fijo o

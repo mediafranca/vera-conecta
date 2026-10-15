@@ -1,20 +1,21 @@
 # Guía de uso
 
-Esta guía describe la experiencia prevista del servicio compartido
-`conecta.mediafranca.net`. **Todavía no es una instrucción operativa de
-producción:** el relay público y la versión de Vera Desktop que contiene el
-conector aún no se han publicado.
+Esta guía describe el piloto del servicio compartido
+`conecta.mediafranca.net`. El relay está en producción y Vera Desktop 0.6.11 o
+posterior contiene el conector. El bearer manual permite usar clientes que
+acepten una URL MCP remota y una cabecera fija; OAuth 2.1 todavía no está
+disponible.
 
 ## Qué necesitas
 
-- Vera Desktop en una versión que incluya Vera Conecta;
+- Vera Desktop 0.6.11 o posterior;
 - una cuenta o suscripción en un cliente de IA compatible con MCP remoto;
 - conexión a Internet mientras quieras que esa IA llegue a tu biblioteca.
 
 No necesitas cuenta Cloudflare, dominio, IP pública, Tailscale ni terminal. Vera
 Conecta tampoco pide la clave de OpenAI, Anthropic u otro proveedor.
 
-## Recorrido previsto
+## Recorrido
 
 ```mermaid
 sequenceDiagram
@@ -42,7 +43,8 @@ sequenceDiagram
    alcances necesarios: lectura, escritura o borrado de lo propio.
 5. Vera muestra una URL MCP y una credencial una sola vez. Guárdala en el
    cliente; no la pegues en notas, chats ni capturas.
-6. Haz una primera consulta de identidad antes de leer o escribir.
+6. Ejecuta `vera_quien_soy` y comprueba identidad y alcances antes de leer o
+   escribir.
 7. Vuelve a la misma página para revisar los accesos y revocar cualquiera sin
    afectar a los demás.
 
@@ -55,8 +57,7 @@ El piloto ya implementado entrega:
 - valor `Bearer <credencial-mostrada-por-Vera>`.
 
 La credencial dura hasta 90 días, pero puede revocarse inmediatamente desde
-Vera Desktop. La configuración exacta se verificará otra vez contra el cliente
-publicado antes de declarar soporte de producción.
+Vera Desktop.
 
 ## ChatGPT: requiere OAuth
 
