@@ -7,6 +7,19 @@ aplicaciones estrechas como Vera Clip— lleguen a una instalación local de Ver
 mediante una conexión saliente que Vera mantiene hacia un relay administrado
 por MediaFranca.
 
+## Frontera nominal
+
+- **Vera** es el producto, la biblioteca y la autoridad.
+- **Puerta MCP de Vera** es una capacidad nativa de esa biblioteca.
+- **Vera Desktop** aloja Vera y custodia los secretos locales.
+- **Conector de Conecta** vive en Desktop y abre el enlace saliente.
+- **Vera Conecta** es el relay compartido; transporta y limita solicitudes.
+- **Plugin de Vera** es el artefacto que los catálogos distribuyen.
+
+El acceso remoto recorre `cliente de IA → Vera Conecta → conector de Conecta →
+puerta MCP de Vera → corpus`. Ningún tramo convierte al relay en dueño de las
+herramientas, la memoria o las decisiones de Vera.
+
 ## Experiencia predeterminada
 
 `conecta.mediafranca.net` será un servicio compartido de la comunidad y la
@@ -30,13 +43,18 @@ Vera. Vera Conecta ofrece una puerta pública estable sin publicar toda Vera.
 - registro y emparejamiento de una instalación Vera Desktop;
 - ID público opaco de instalación;
 - canal saliente persistente entre Desktop y el relay;
-- endpoint MCP remoto estable por instalación;
+- endpoint MCP remoto por instalación para el piloto manual;
 - canal HTTP de captura para Vera Clip, separado del acceso MCP genérico;
 - credenciales separadas por cliente, revocables y con alcances;
 - transporte de solicitudes/respuestas MCP sin persistir su contenido;
 - estado visible: conectada, desconectada, degradada o revocada;
 - límites, auditoría operacional sin contenido y recuperación de conexión;
 - OAuth 2.1 para el producto abierto a terceros.
+
+La publicación en catálogos añade una entrada universal `/mcp`: OAuth identifica
+a la persona y crea una concesión ligada a la Vera que elija. La ruta por
+instalación se conserva para compatibilidad y autoalojamiento, pero no es la
+identidad principal del producto publicable.
 
 ## Excluye
 

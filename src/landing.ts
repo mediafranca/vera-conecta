@@ -11,6 +11,10 @@ function pagina(hostname: string): string {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
+<meta name="description" content="Vera Conecta transporta solicitudes autorizadas desde clientes de IA hacia una Vera que permanece en el equipo de su propietaria.">
+<meta property="og:title" content="Vera Conecta">
+<meta property="og:description" content="El relay compartido que vuelve alcanzable una Vera local sin alojar su biblioteca.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='14' fill='%23262626'/%3E%3Cpath d='M24.5 27L50 73L75.5 27' fill='none' stroke='%23F1F0EC' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='24.5' cy='27' r='8' fill='%23F1F0EC'/%3E%3Ccircle cx='50' cy='73' r='8' fill='%23F1F0EC'/%3E%3Ccircle cx='75.5' cy='27' r='8' fill='%23F1F0EC'/%3E%3C/svg%3E">
 <title>Vera Conecta</title>
 <style>
   :root {
@@ -47,6 +51,12 @@ function pagina(hostname: string): string {
     padding: clamp(3rem, 9vw, 8rem) 0 3rem;
   }
   header { max-width: 49rem; }
+  .brand {
+    width: 4rem;
+    height: 4rem;
+    margin-bottom: 1.5rem;
+    border-radius: 0.7rem;
+  }
   h1 {
     margin: 0 0 1.25rem;
     font-size: clamp(2.4rem, 8vw, 5.7rem);
@@ -113,6 +123,13 @@ function pagina(hostname: string): string {
 <body>
 <main>
   <header>
+    <svg class="brand" viewBox="0 0 100 100" role="img" aria-label="Vera">
+      <rect width="100" height="100" rx="14" fill="#262626"/>
+      <path d="M24.5 27 L50 73 L75.5 27" fill="none" stroke="#F1F0EC" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="24.5" cy="27" r="8" fill="#F1F0EC"/>
+      <circle cx="50" cy="73" r="8" fill="#F1F0EC"/>
+      <circle cx="75.5" cy="27" r="8" fill="#F1F0EC"/>
+    </svg>
     <h1>Vera Conecta</h1>
     <p class="lead">Un puente opcional entre una Vera que permanece en tu equipo y los clientes MCP que viven en Internet.</p>
   </header>
@@ -153,7 +170,7 @@ export function landingResponse(hostname: string): Response {
     headers: {
       "content-type": "text/html; charset=utf-8",
       "cache-control": "public, max-age=300",
-      "content-security-policy": "default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'",
+      "content-security-policy": "default-src 'none'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'; frame-ancestors 'none'",
       "referrer-policy": "no-referrer",
       "x-content-type-options": "nosniff",
       "x-frame-options": "DENY",

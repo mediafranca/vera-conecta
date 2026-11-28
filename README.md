@@ -6,10 +6,25 @@ vive en Internet. Vera Desktop abre una conexión saliente hacia un relay
 compartido de MediaFranca; la persona no instala Cloudflare, no compra un
 dominio, no abre puertos y no publica su biblioteca.
 
-> La documentación canónica para personas se prepara en
+> La documentación canónica para personas está publicada en
 > [VERA Conecta](https://vera.mediafranca.net/vera-conecta/). Este repositorio
 > conserva el contrato técnico, la guía operativa y el estado comprobable de la
-> implementación hasta que esa página sea publicada por la persona propietaria.
+> implementación.
+
+## Qué es cada pieza
+
+| Nombre | Responsabilidad |
+|---|---|
+| **Vera** | Producto, biblioteca, autoridad, procedencia y políticas |
+| **Puerta MCP de Vera** | Capacidad nativa que publica herramientas y aplica permisos dentro de cada Vera |
+| **Vera Desktop** | Aplicación y host local; custodia secretos del sistema operativo |
+| **Conector de Conecta** | Componente de Desktop que mantiene el enlace saliente y traduce identidades remotas |
+| **Vera Conecta** | Servicio compartido que transporta solicitudes sin persistir el grafo |
+| **Plugin de Vera** | Paquete de catálogo que presenta Vera y enseña sus recorridos de conexión |
+| **Cliente de IA** | Participante externo con identidad, alcances y revocación propios |
+
+Los catálogos publican **Vera**. Conecta es la infraestructura remota que vuelve
+alcanzable su puerta MCP; no es otra biblioteca ni el dueño de sus herramientas.
 
 ```mermaid
 flowchart LR
@@ -73,6 +88,11 @@ prueba fueron revocadas.
 Todavía faltan OAuth 2.1, streaming HTTP completo, la prueba con una instalación
 persistente de otra persona y las puertas de seguridad de la beta.
 
+La ruta productiva actual `https://conecta.mediafranca.net/v/<id>/mcp` es el
+piloto manual por instalación. La publicación en catálogos requiere una entrada
+universal `https://conecta.mediafranca.net/mcp` donde OAuth seleccione la Vera
+autorizada. Esa entrada todavía no está implementada.
+
 ### Compatibilidad prevista
 
 - **Claude con cabecera fija:** el piloto bearer está implementado y publicado;
@@ -108,6 +128,7 @@ persistente de otra persona y las puertas de seguridad de la beta.
 11. [Guía de uso](docs/11-guia-de-uso.md)
 12. [Despliegue del servicio](docs/12-despliegue-del-servicio.md)
 13. [ADR 0003 — autorización sin cuenta MediaFranca](docs/decisions/0003-autorizacion-sin-cuenta-mediafranca.md)
+14. [Publicación de Vera en catálogos](docs/13-publicacion-en-catalogos.md)
 
 ## Desarrollo
 

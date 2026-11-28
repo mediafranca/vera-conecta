@@ -12,6 +12,9 @@ describe("página pública en la raíz", () => {
     expect(body).toContain("Entorno de prueba activo");
     expect(body).toContain("El corpus, sus objetos, su historia");
     expect(body).toContain("La URL no autoriza");
+    expect(body).toContain('aria-label="Vera"');
+    expect(body).toContain('rel="icon"');
+    expect(body).toContain('name="description"');
     expect(body).not.toContain("<script");
   });
 
