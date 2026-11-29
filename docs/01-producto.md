@@ -51,6 +51,16 @@ Vera. Vera Conecta ofrece una puerta pública estable sin publicar toda Vera.
 - límites, auditoría operacional sin contenido y recuperación de conexión;
 - OAuth 2.1 para el producto abierto a terceros.
 
+## Canales del producto
+
+1. **MCP general:** piloto productivo por instalación para clientes remotos con
+   una concesión propia.
+2. **Captura estrecha:** ingreso de Vera Clip con alcance `capture`, sin heredar
+   lectura ni escritura general.
+3. **Avisos federados:** capacidad futura y opcional, posterior al POC directo
+   de Acrux. Transportará señales o cursores; no alojará contribuciones ni hará
+   de Conecta la autoridad de una Vera colectiva.
+
 La publicación en catálogos añade una entrada universal `/mcp`: OAuth identifica
 a la persona y crea una concesión ligada a la Vera que elija. La ruta por
 instalación se conserva para compatibilidad y autoalojamiento, pero no es la

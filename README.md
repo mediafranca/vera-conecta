@@ -88,6 +88,10 @@ prueba fueron revocadas.
 Todavía faltan OAuth 2.1, streaming HTTP completo, la prueba con una instalación
 persistente de otra persona y las puertas de seguridad de la beta.
 
+El estado y la evidencia de cada hito están separados en el
+[plan de implementación](docs/09-plan.md): una capacidad parcial en tests no se
+presenta como terminada ni como disponible para uso general.
+
 La ruta productiva actual `https://conecta.mediafranca.net/v/<id>/mcp` es el
 piloto manual por instalación. La publicación en catálogos requiere una entrada
 universal `https://conecta.mediafranca.net/mcp` donde OAuth seleccione la Vera

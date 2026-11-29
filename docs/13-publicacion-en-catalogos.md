@@ -67,14 +67,18 @@ catálogo y un bearer fijo no es la ceremonia pública de incorporación.
 ## Puertas antes de enviar
 
 1. Completar `/mcp`, OAuth, PKCE, discovery y selección explícita de Vera.
-2. Probar dos instalaciones, revocación, desconexión y resultado incierto.
-3. Mantener una Vera de demostración con datos sintéticos y reinicio controlado.
-4. Auditar herramientas y separar lectura, escritura y descarte cuando se
+2. Abrir la primera beta sólo con `vera_quien_soy` y `vera_buscar`.
+3. Probar dos instalaciones, revocación, desconexión y expiración/refresh.
+4. Habilitar escritura sólo después; entonces probar resultado incierto y
+   no-reintento ante cortes de red.
+5. Mantener una Vera de demostración con datos sintéticos y reinicio controlado.
+6. Auditar herramientas y separar lectura, escritura y descarte cuando se
    mezclen en una misma superficie.
-5. Publicar y revisar producto, soporte, privacidad y términos.
-6. Validar el paquete de `mediafranca/vera` y grabar el recorrido de revisión.
-7. Publicar MCP Registry antes de proyectar el mismo contrato a cada catálogo.
+7. Publicar y revisar producto, soporte, privacidad y términos.
+8. Validar el paquete de `mediafranca/vera` y grabar el recorrido de revisión.
+9. Publicar MCP Registry antes de proyectar el mismo contrato a cada catálogo.
 
-Una validación estática no cuenta como servicio publicable. El cierre exige que
-un cliente del catálogo complete OAuth, ejecute `vera_quien_soy`, lea y escriba
-en la fixture de revisión, revoque su acceso y quede aislado de otra Vera.
+Una validación estática no cuenta como servicio publicable. El primer cierre
+exige que un cliente del catálogo complete OAuth, ejecute `vera_quien_soy` y
+`vera_buscar`, revoque su acceso y quede aislado de otra Vera. La escritura tiene
+su propio cierre posterior con fixture sintética, atribución y corte de red.

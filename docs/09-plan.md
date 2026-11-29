@@ -1,5 +1,19 @@
 # Plan de implementación
 
+## Corte verificable · 29 de noviembre de 2026
+
+| Hito | Estado | Evidencia disponible | Falta para cerrarlo |
+|---|---|---|---|
+| **M0** | contrato utilizable, preguntas abiertas | seis specs Allium, tres ADR y contrato de privacidad | resolver compatibilidad objetivo y convertir las preguntas restantes en decisiones o pruebas |
+| **M1** | cerrado y superado | producción y staging activos; enlace hibernable; aislamiento de dos instalaciones; 58 pruebas del relay | conservar su recorrido como prueba de regresión |
+| **M2** | parcial en producción | bearer por cliente, scopes, revocación, POST y DELETE, conector Desktop y lectura real con dos instalaciones efímeras | GET/SSE y fragmentación reales; instalación persistente de otra persona; matriz Inspector, Hermes y clientes finales |
+| **M3** | parcial en tests | traducción remoto→credencial local, clasificación conservadora, resultado incierto y no-reintento de escrituras entregadas | escritura extremo a extremo con cortes de red, revisión/diff y atribución comprobada en una instalación persistente |
+| **M4** | infraestructura previa, OAuth pendiente | dominio, TLS, Worker y decisión de autorización sin cuenta MediaFranca | `/mcp` universal, discovery, PKCE, consentimiento en Vera, selector explícito, refresh rotatorio, revocación y beta de sólo lectura |
+
+«Parcial» significa que existe código o evidencia acotada; no declara el hito
+disponible para uso general. El número de pruebas fija este corte y debe
+actualizarse junto con el resultado real de `npm test`.
+
 ## M0 — especificación
 
 - resolver las preguntas del brief;
@@ -54,6 +68,24 @@ Salida: escritura atribuida, revocable e idempotente.
 - runbooks y rollback.
 
 Salida: beta limitada con participantes reales.
+
+El primer corte de M4 expone sólo `vera_quien_soy` y `vera_buscar`. La escritura
+entra después de comprobar aislamiento, expiración, refresh y revocación en dos
+Veras. La entrada universal nunca selecciona una instalación por una etiqueta
+mutable ni convierte la identidad OAuth en autoridad sobre el corpus.
+
+## M5 — avisos federados opcionales
+
+- esperar el POC directo `Vera personal → HTTPS → Vera colectiva` de Acrux;
+- transportar sólo aviso, cursor o referencia a una contribución canónica;
+- conservar contenido, revisión, conflicto y decisión editorial en las Veras;
+- fijar retención y cifrado antes de admitir cualquier cola temporal.
+
+Salida: una Vera detrás de NAT descubre trabajo pendiente sin que Conecta se
+convierta en memoria, autoridad colectiva ni almacén de contribuciones.
+
+M5 no bloquea M2–M4 y no comienza hasta que el recorrido HTTPS directo sea
+observable, reversible y suficiente por sí mismo.
 
 ## Definition of done por cambio
 
