@@ -1,0 +1,68 @@
+# Registro de cambios · Changelog
+
+Each release is described first in English and then in Spanish.
+Cada versión se describe primero en inglés y luego en español.
+
+## [0.2.0] — 2026-11-29
+
+### English
+
+- Makes English the repository's primary language while preserving maintained
+  Spanish entry points and the living Spanish source at vera.mediafranca.net.
+- Publishes the MediaFranca initiative, related repositories, contribution
+  paths, community links, and GitHub status badges.
+- Makes roadmap milestones independent from version numbers: every integrated
+  advancement increments SemVer without reserving releases in advance.
+
+### Español
+
+- Deja el inglés como idioma principal del repositorio, conserva accesos
+  mantenidos en español y reconoce la fuente viva en vera.mediafranca.net.
+- Publica la iniciativa MediaFranca, los repositorios relacionados, las vías de
+  contribución, la comunidad y los badges de estado de GitHub.
+- Separa los hitos del roadmap de los números de versión: cada avance integrado
+  incrementa SemVer sin reservar releases por anticipado.
+
+## [0.1.1] — 2026-11-29
+
+### Español
+
+- Explica las dos formas de participar: usar el servicio publicado y contribuir
+  desde una copia viva del repositorio.
+- Añade guías de contribución ES/EN, vínculos entre Vera, Vera Conecta y Vera
+  Clip, y la comunidad de discusión pública.
+- Declara que la documentación pública española es la fuente original y más
+  actualizada; las traducciones inglesas amplían acceso y enlazan de vuelta.
+
+### English
+
+- Explains both participation paths: using the published service and
+  contributing from a live source checkout.
+- Adds ES/EN contribution guides, links among Vera, Vera Conecta, and Vera Clip,
+  and the public discussion community.
+- Declares Spanish public documentation the original and most current source;
+  English translations broaden access and link back.
+
+## [0.1.0] — 2026-11-29
+
+### Español
+
+- Establece el primer corte SemVer gobernado de Vera Conecta.
+- Documenta el roadmap verificable M0–M5 y separa capacidad parcial de
+  disponibilidad general.
+- Hace bilingüe el landing público mediante negociación `Accept-Language` y
+  selección explícita `?lang=es|en`.
+- Expone la versión en `/health` sin revelar estado de instalaciones.
+- Fija español como fuente documental canónica y exige enlace recíproco al
+  inglés para toda documentación nueva o modificada.
+
+### English
+
+- Establishes Vera Conecta's first governed SemVer baseline.
+- Documents the verifiable M0–M5 roadmap and separates partial capability from
+  general availability.
+- Makes the public landing bilingual through `Accept-Language` negotiation and
+  explicit `?lang=es|en` selection.
+- Exposes the version through `/health` without revealing installation state.
+- Sets Spanish as the canonical documentation source and requires reciprocal
+  English links for every new or changed document.

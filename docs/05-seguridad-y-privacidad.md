@@ -1,5 +1,7 @@
 # Seguridad y privacidad
 
+[English](en/05-security-and-privacy.md)
+
 ## Fronteras de confianza
 
 Internet, Cloudflare, el operador, Vera Desktop, Vera local y el proveedor de IA

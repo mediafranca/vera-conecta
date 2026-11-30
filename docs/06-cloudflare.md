@@ -1,5 +1,7 @@
 # Cloudflare y despliegue
 
+[English](en/06-cloudflare.md)
+
 ## Estado previo real
 
 `mediafranca.net` ya está delegado y administrado en la cuenta Cloudflare

@@ -1,5 +1,7 @@
 # Modelo de dominio y recorridos
 
+[English](en/02-domain-and-journeys.md)
+
 ## Actores
 
 - **Persona propietaria:** controla su Vera y autoriza clientes.
@@ -21,6 +23,10 @@
 - **Solicitud en tránsito:** sobre efímero con ID, método, cabeceras permitidas y
   fragmentos del cuerpo.
 - **Evento operativo:** metadato sin payload para disponibilidad y abuso.
+- **Plugin de Vera:** proyección editorial de Vera para catálogos; contiene
+  manifiestos, iconos y skills, pero no secretos ni código del relay.
+- **Entrada universal:** `/mcp`; inicia autorización y resuelve una concesión a
+  una instalación sin codificar su ID en la ficha pública.
 
 ## Estados principales
 
@@ -53,6 +59,18 @@ Solicitud: recibida -> autenticada -> entregada -> respondida
    MCP local por loopback.
 10. La respuesta vuelve por el mismo canal y se transmite al cliente.
 
+## Recorrido de catálogo
+
+1. El cliente descubre **Vera** mediante su plugin, conector o ficha pública.
+2. Abre `https://conecta.mediafranca.net/mcp` y recibe el desafío OAuth.
+3. La persona autoriza el cliente y elige una Vera enlazada de manera explícita.
+4. OAuth acuña una concesión ligada a esa instalación, sus alcances y vigencia.
+5. Las solicitudes posteriores recorren el mismo relay y terminan en la puerta
+   MCP nativa de la Vera elegida.
+
+Si una persona tiene varias Veras, el consentimiento debe mostrar el selector o
+crear concesiones distintas. Nunca se elige en silencio por una etiqueta mutable.
+
 ## Revocación
 
 La persona revoca un cliente en Vera Desktop. Desktop elimina o suspende la
@@ -74,6 +92,8 @@ siguen activos.
 
 - Proveedor de identidad inicial para OAuth: cuenta Vera propia, Cloudflare
   Access o proveedor externo.
+- Representación del selector de instalación y recuperación cuando ninguna Vera
+  está conectada durante el consentimiento OAuth.
 - Duración de tokens, códigos de emparejamiento y solapamiento de rotación.
 - Si el primer piloto admite escritura o comienza estrictamente en lectura.
 - Qué clientes MCP concretos forman la matriz de compatibilidad v1.

@@ -1,115 +1,200 @@
+[Español](README.es.md)
+
 # Vera Conecta
 
-Vera Conecta es el puente comunitario entre una instalación local de
-[Vera](https://github.com/mediafranca/vera) y una inteligencia artificial que
-vive en Internet. Vera Desktop abre una conexión saliente hacia un relay
-compartido de MediaFranca; la persona no instala Cloudflare, no compra un
-dominio, no abre puertos y no publica su biblioteca.
+Vera Conecta is the community bridge between a local
+[Vera](https://github.com/mediafranca/vera) installation and an AI that lives on
+the Internet. Vera Desktop opens an outbound connection to a shared
+MediaFranca relay; the person does not install Cloudflare, buy a domain, open
+ports, or publish their library.
 
-> La documentación canónica para personas se prepara en
-> [VERA Conecta](https://vera.mediafranca.net/vera-conecta/). Este repositorio
-> conserva el contrato técnico, la guía operativa y el estado comprobable de la
-> implementación hasta que esa página sea publicada por la persona propietaria.
+> Canonical user documentation is published at
+> [VERA Conecta](https://vera.mediafranca.net/vera-conecta/). This repository
+> holds the technical contract, operational guide, and verifiable implementation
+> state.
+
+The Spanish public documentation is the original source and remains the most
+current version at [vera.mediafranca.net](https://vera.mediafranca.net/vera-conecta/).
+English documentation broadens international access and always links back to
+that source.
+
+## What each piece is
+
+| Name | Responsibility |
+|---|---|
+| **Vera** | Product, library, authority, provenance, and policies |
+| **Vera MCP gateway** | Native capability that publishes tools and applies permissions within each Vera |
+| **Vera Desktop** | Local application and host; protects operating-system secrets |
+| **Conecta connector** | Desktop component that maintains the outbound link and translates remote identities |
+| **Vera Conecta** | Shared service that carries requests without persisting the graph |
+| **Vera plugin** | Catalog package that presents Vera and teaches its connection journeys |
+| **AI client** | External participant with its own identity, scopes, and revocation |
+
+Catalogs publish **Vera**. Conecta is the remote infrastructure that makes
+Vera's MCP gateway reachable; it is not another library or the owner of its
+tools.
 
 ```mermaid
 flowchart LR
-    IA[ChatGPT, Claude u otro cliente MCP]
-    Relay[conecta.mediafranca.net<br/>relay compartido]
-    Desktop[Vera Desktop<br/>conector local]
-    Grafo[(Vera local<br/>grafo soberano)]
+    AI[ChatGPT, Claude, or another MCP client]
+    Relay[conecta.mediafranca.net<br/>shared relay]
+    Desktop[Vera Desktop<br/>local connector]
+    Graph[(Local Vera<br/>sovereign graph)]
 
-    IA -->|HTTPS + credencial revocable| Relay
-    Desktop -->|WebSocket saliente| Relay
-    Desktop -->|MCP en loopback| Grafo
+    AI -->|HTTPS + revocable credential| Relay
+    Desktop -->|outbound WebSocket| Relay
+    Desktop -->|MCP over loopback| Graph
 ```
 
-El relay transporta solicitudes mientras Vera está conectada. No aloja una
-copia del grafo, no recibe las claves de OpenAI o Anthropic y no compra
-inferencia. La suscripción y la conversación siguen perteneciendo al cliente de
-IA; la memoria, la autoridad y la procedencia permanecen en Vera.
+The relay carries requests while Vera is connected. It does not host a graph
+copy, receive OpenAI or Anthropic keys, or purchase inference. Subscriptions and
+conversations remain with the AI client; memory, authority, and provenance
+remain in Vera.
 
-## Para quién es cada documento
+## Document audiences
 
-- **Personas usuarias:** [guía de uso y conexión de una IA](docs/11-guia-de-uso.md).
-- **Operadores de MediaFranca o de una instancia propia:**
-  [despliegue del servicio](docs/12-despliegue-del-servicio.md).
-- **Desarrollo y revisión de seguridad:** [índice técnico](#documentación-técnica),
-  specs Allium y ADR.
-- **Explicación pública y filosofía:**
-  [página canónica en Vera](https://vera.mediafranca.net/vera-conecta/).
+- **Users:** [connection and usage guide](docs/en/11-usage-guide.md).
+- **MediaFranca or self-hosting operators:**
+  [service deployment](docs/en/12-service-deployment.md).
+- **Development and security review:** [technical index](#technical-documentation),
+  Allium specs, and ADRs.
+- **Public explanation and philosophy:**
+  [canonical Vera page](https://vera.mediafranca.net/vera-conecta/).
 
-## Decisión de producto
+## Two ways to participate
 
-El camino predeterminado será el relay compartido de la comunidad en
-`conecta.mediafranca.net`. Cada Vera Desktop se enlaza con él por una conexión
-saliente. El autoalojamiento seguirá siendo posible para quien lo necesite, pero
-no será un requisito ni la experiencia inicial.
+### Use the published version
 
-La URL ubica una instalación; nunca autoriza por sí sola. Cada IA recibe su
-propia identidad, alcances y credencial. La persona puede revocar un cliente sin
-desconectar los demás.
+The simple path is to install Vera Desktop, enable Conecta, and use the
+community service. No clone or build is required. This community contributes by
+using the system for real purposes, describing friction, testing its promises,
+and opening conversations or reproducible reports.
 
-## Estado comprobado
+### Work from a live checkout
 
-El relay opera en producción en
-[`https://conecta.mediafranca.net`](https://conecta.mediafranca.net); su
-`/health` responde con el protocolo 1. El staging permanece separado en
+People who want to adapt or develop the system clone the repository, run the
+Worker locally, create a short-lived branch, and propose a pull request. This is
+the ideal path for code, specs, documentation, translations, and tests. A local
+adaptation may explore; a change returning upstream preserves the contract,
+increments SemVer, and passes the shared gates.
+
+Early questions and proposals belong in
+[GitHub Discussions](https://github.com/mediafranca/vera-conecta/discussions);
+reproducible defects and bounded tasks in
+[Issues](https://github.com/mediafranca/vera-conecta/issues); the complete
+workflow is in [CONTRIBUTING.md](CONTRIBUTING.md).
+
+## Product decision
+
+The default path is the shared community relay at `conecta.mediafranca.net`.
+Each Vera Desktop links to it through an outbound connection. Self-hosting
+remains available to communities and institutions that need it, but is not a
+requirement or the initial experience.
+
+The URL locates an installation; it never authorizes by itself. Each AI gets
+its own identity, scopes, and credential. A person can revoke one client without
+disconnecting the others.
+
+## Verified state
+
+The relay operates in production at
+[`https://conecta.mediafranca.net`](https://conecta.mediafranca.net); `/health`
+reports protocol 1 and the deployed SemVer. Staging remains separate at
 `https://vera-conecta-staging.mediafranca.workers.dev`.
 
-- emparejamiento de una instalación y WebSocket saliente hibernable;
-- endpoint MCP remoto por instalación;
-- concesiones separadas por cliente, con lectura, escritura y borrado;
-- bearer manual de 90 días, mostrado una sola vez y revocable;
-- interfaz Desktop para activar Conecta, autorizar, listar y revocar clientes;
-- paso extremo a extremo cliente → relay → Desktop → MCP local → Vera;
-- canal estrecho para Vera Clip, separado del acceso MCP general;
-- 58 pruebas del relay y el empaquetado completo de Vera Desktop verificados.
+- installation pairing and hibernatable outbound WebSocket;
+- per-installation remote MCP endpoint;
+- separate client grants with read, write, and discard scopes;
+- revocable 90-day manual bearer shown once;
+- Desktop UI to enable Conecta and authorize, list, and revoke clients;
+- end-to-end client → relay → Desktop → local MCP → Vera journey;
+- narrow Vera Clip channel, separate from general MCP access;
+- 58 relay tests and complete Vera Desktop packaging verified.
 
-El recorrido productivo se verificó con dos instalaciones Vera efímeras:
-emparejamiento, WebSocket saliente, lectura MCP real, aislamiento, revocación,
-desconexión y reconexión. El corpus permaneció local y las instalaciones de
-prueba fueron revocadas.
+The production journey was verified with two ephemeral Vera installations:
+pairing, outbound WebSocket, real MCP reads, isolation, revocation,
+disconnection, and reconnection. The corpus remained local and test
+installations were revoked.
 
-Todavía faltan OAuth 2.1, streaming HTTP completo, la prueba con una instalación
-persistente de otra persona y las puertas de seguridad de la beta.
+OAuth 2.1, complete Streamable HTTP, another person's persistent installation,
+and the beta security gates remain pending. The evidence for each milestone is
+recorded in the [implementation roadmap](docs/en/09-roadmap.md); partial code or
+tests are not presented as general availability.
 
-### Compatibilidad prevista
+The current production route `https://conecta.mediafranca.net/v/<id>/mcp` is
+the manual per-installation pilot. Catalog publication requires the universal
+`https://conecta.mediafranca.net/mcp` entry point, where OAuth selects the
+authorized Vera. It is not implemented yet.
 
-- **Claude con cabecera fija:** el piloto bearer está implementado y publicado;
-  requiere Vera Desktop 0.6.11 o posterior.
-- **ChatGPT:** requiere el flujo OAuth 2.1 del hito M4; todavía no se ofrece como
-  conexión de usuario final.
-- **Otros clientes MCP:** dependerá de que admitan MCP remoto con bearer fijo o
-  el OAuth que publicará Conecta. Cada cliente debe verificarse expresamente.
+### Planned compatibility
 
-## Principios
+- **Claude with a fixed header:** the bearer pilot is implemented and deployed;
+  it requires Vera Desktop 0.6.11 or later.
+- **ChatGPT:** requires the M4 OAuth 2.1 flow and is not yet offered as an
+  end-user connection.
+- **Other MCP clients:** depend on remote MCP with a fixed bearer or Conecta's
+  future OAuth. Each client must be explicitly verified.
 
-1. La biblioteca permanece local y bajo autoridad de Vera.
-2. Vera inicia la conexión; nunca se abre un puerto doméstico.
-3. El relay minimiza metadatos y no persiste páginas, bloques, prompts ni
-   respuestas MCP.
-4. Cloudflare sí forma parte del trayecto y termina TLS: la promesa es
-   minimización y no persistencia, no invisibilidad criptográfica del relay.
-5. Una credencial por cliente permite atribuir y revocar sin compartir secretos.
-6. Una operación incierta nunca se confirma como si hubiera terminado bien.
+## Principles
 
-## Documentación técnica
+1. The library stays local and under Vera's authority.
+2. Vera initiates the connection; no domestic port is opened.
+3. The relay minimizes metadata and persists no pages, blocks, prompts, or MCP
+   responses.
+4. Cloudflare is in the path and terminates TLS: the promise is minimization and
+   non-persistence, not cryptographic invisibility of the relay.
+5. One credential per client enables attribution and revocation without shared
+   secrets.
+6. An uncertain operation is never reported as completed.
 
-1. [Alcance y producto](docs/01-producto.md)
-2. [Modelo de dominio y recorridos](docs/02-dominio-y-recorridos.md)
-3. [Arquitectura](docs/03-arquitectura.md)
-4. [Contratos de transporte](docs/04-protocolo.md)
-5. [Seguridad y privacidad](docs/05-seguridad-y-privacidad.md)
-6. [Cloudflare y despliegue](docs/06-cloudflare.md)
-7. [Operación](docs/07-operacion.md)
-8. [Brief para Allium](docs/08-allium-brief.md)
-9. [Plan de implementación](docs/09-plan.md)
-10. [Fuentes técnicas](docs/10-fuentes.md)
-11. [Guía de uso](docs/11-guia-de-uso.md)
-12. [Despliegue del servicio](docs/12-despliegue-del-servicio.md)
-13. [ADR 0003 — autorización sin cuenta MediaFranca](docs/decisions/0003-autorizacion-sin-cuenta-mediafranca.md)
+## Technical documentation
 
-## Desarrollo
+English is the repository's primary language. Human-facing product surfaces
+remain bilingual, and every maintained document has a Spanish pair with a
+reciprocal link, as governed by the [i18n contract](docs/en/i18n.md). The
+living Spanish product documentation remains the original and most current
+source at vera.mediafranca.net.
+
+1. [Scope and product](docs/en/01-product.md)
+2. [Domain model and journeys](docs/en/02-domain-and-journeys.md)
+3. [Architecture](docs/en/03-architecture.md)
+4. [Transport contracts](docs/en/04-transport-contracts.md)
+5. [Security and privacy](docs/en/05-security-and-privacy.md)
+6. [Cloudflare and deployment](docs/en/06-cloudflare.md)
+7. [Operations](docs/en/07-operations.md)
+8. [Allium brief](docs/en/08-allium-brief.md)
+9. [Implementation roadmap](docs/en/09-roadmap.md)
+10. [Primary technical sources](docs/en/10-sources.md)
+11. [Usage guide](docs/en/11-usage-guide.md)
+12. [Service deployment](docs/en/12-service-deployment.md)
+13. [ADR 0003 — authorization without a MediaFranca account](docs/en/decisions/0003-oauth-without-mediafranca-account.md)
+14. [Publishing Vera in catalogs](docs/en/13-catalog-publication.md)
+15. [Internationalization](docs/en/i18n.md)
+16. [Versioning](VERSIONING.md)
+
+## Related projects
+
+- [**Vera**](https://github.com/mediafranca/vera) governs the corpus, identity,
+  provenance, and local operations.
+- [**Vera Conecta**](https://github.com/mediafranca/vera-conecta) carries
+  authorized requests without hosting the graph.
+- [**Vera Clip**](https://github.com/mediafranca/vera-clip) captures selections
+  and articles through a narrow, revocable capability.
+
+All three repositories share one boundary: network convenience never becomes
+authority over memory. Their contracts, versions, and tests evolve separately,
+but an integration is compatible only after the cross-repository journey works
+end to end.
+
+## A MediaFranca initiative
+
+[![MediaFranca](https://raw.githubusercontent.com/mediafranca/mediafranca.github.io/refs/heads/main/assets/logo/mf.svg)](https://mediafranca.net/)
+
+Vera, Vera Conecta, and Vera Clip are a
+[MediaFranca](https://mediafranca.net/) initiative: convivial infrastructure
+for sovereign, legible, and portable knowledge.
+
+## Development
 
 ```sh
 npm install
@@ -117,6 +202,13 @@ npm run check
 npm run dev
 ```
 
-No ejecutar `npm run deploy:production` ni asociar el dominio sin revisión de
-seguridad y autorización explícita. Los secretos se cargan mediante Wrangler;
-nunca se escriben en Git, ejemplos, issues o logs.
+Do not run `npm run deploy:production` or attach the domain without security
+review and Herbert's explicit authorization. Secrets are loaded through
+Wrangler and never written to Git, examples, issues, or logs.
+
+[![CI](https://github.com/mediafranca/vera-conecta/actions/workflows/ci.yml/badge.svg)](https://github.com/mediafranca/vera-conecta/actions/workflows/ci.yml)
+[![Version](https://img.shields.io/badge/version-0.2.0-blue)](CHANGELOG.md)
+[![License](https://img.shields.io/github/license/mediafranca/vera-conecta)](LICENSE)
+[![Discussions](https://img.shields.io/github/discussions/mediafranca/vera-conecta)](https://github.com/mediafranca/vera-conecta/discussions)
+[![Open issues](https://img.shields.io/github/issues/mediafranca/vera-conecta)](https://github.com/mediafranca/vera-conecta/issues)
+[![Last commit](https://img.shields.io/github/last-commit/mediafranca/vera-conecta)](https://github.com/mediafranca/vera-conecta/commits/main)

@@ -1,5 +1,7 @@
 # ADR 0003 — OAuth sin cuenta MediaFranca
 
+[English](../en/decisions/0003-oauth-without-mediafranca-account.md)
+
 ## Estado
 
 Aceptada para implementación incremental.

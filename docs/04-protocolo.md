@@ -1,11 +1,18 @@
 # Contratos de transporte
 
+[English](en/04-transport-contracts.md)
+
 ## MCP público
 
-El endpoint implementa MCP Streamable HTTP vigente. Cada mensaje JSON-RPC llega
-por un POST nuevo. El cliente debe aceptar `application/json` y
-`text/event-stream`. GET y DELETE se implementan sólo según las reglas de sesión
-del transporte, no como API REST inventada.
+El piloto implementado recibe cada mensaje JSON-RPC por un POST nuevo y admite
+DELETE para cerrar una sesión. El cliente debe aceptar `application/json` y
+`text/event-stream`. **GET todavía no está implementado en el borde**, por lo
+que no se declara aún compatibilidad completa con MCP Streamable HTTP.
+
+La beta de catálogo termina esta transición: `/mcp` será la entrada universal,
+POST, GET y DELETE seguirán las reglas de sesión del transporte, y OAuth
+resolverá la instalación autorizada. Ninguno de esos métodos se convierte en
+una API REST inventada.
 
 El servidor valida `Origin` en toda conexión. Se aceptará una lista explícita de
 clientes conocidos, ausencia de `Origin` para clientes nativos conformes y los
