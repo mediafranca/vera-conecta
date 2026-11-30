@@ -5,17 +5,17 @@ const manifest = JSON.parse(readFileSync("docs/i18n-manifest.json", "utf8"));
 const posix = (path) => path.split(sep).join("/");
 const failures = [];
 
-for (const [spanish, english] of manifest.pairs) {
-  if (!existsSync(spanish)) failures.push(`falta fuente española: ${spanish}`);
-  if (!existsSync(english)) failures.push(`falta traducción inglesa: ${english}`);
-  if (!existsSync(spanish) || !existsSync(english)) continue;
+for (const [primary, spanish] of manifest.pairs) {
+  if (!existsSync(primary)) failures.push(`missing primary document: ${primary}`);
+  if (!existsSync(spanish)) failures.push(`missing Spanish counterpart: ${spanish}`);
+  if (!existsSync(primary) || !existsSync(spanish)) continue;
+  const primaryText = readFileSync(primary, "utf8");
   const spanishText = readFileSync(spanish, "utf8");
-  const englishText = readFileSync(english, "utf8");
-  const toEnglish = posix(relative(dirname(spanish), english));
-  const toSpanish = posix(relative(dirname(english), spanish));
-  if (!spanishText.includes(toEnglish)) failures.push(`${spanish} no enlaza ${toEnglish}`);
-  if (!englishText.includes(toSpanish)) failures.push(`${english} no enlaza ${toSpanish}`);
+  const toSpanish = posix(relative(dirname(primary), spanish));
+  const toPrimary = posix(relative(dirname(spanish), primary));
+  if (!primaryText.includes(toSpanish)) failures.push(`${primary} does not link ${toSpanish}`);
+  if (!spanishText.includes(toPrimary)) failures.push(`${spanish} does not link ${toPrimary}`);
 }
 
-if (failures.length > 0) throw new Error(`paridad i18n incompleta:\n- ${failures.join("\n- ")}`);
-console.log(`paridad i18n: ${manifest.pairs.length} pares ES/EN`);
+if (failures.length > 0) throw new Error(`incomplete i18n parity:\n- ${failures.join("\n- ")}`);
+console.log(`i18n parity: ${manifest.pairs.length} EN/ES pairs`);

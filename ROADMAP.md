@@ -1,23 +1,25 @@
-[English](ROADMAP.en.md)
+[Español](ROADMAP.es.md)
 
-# Roadmap de Vera Conecta
+# Vera Conecta roadmap
 
-El roadmap canónico y su evidencia viven en
-[`docs/09-plan.md`](docs/09-plan.md). Este acceso corto existe para que el plan
-sea visible desde la raíz del repositorio sin crear otra versión del contrato.
+The canonical roadmap and its evidence live in
+[`docs/en/09-roadmap.md`](docs/en/09-roadmap.md). This short entry point makes
+the plan visible from the repository root without creating another contract.
 
-La secuencia vigente es:
+The current sequence is:
 
-1. **v0.1.x · contrato gobernado:** SemVer, documentación ES/EN y superficies
-   públicas internacionalizadas.
-2. **v0.2.0 · M2 cerrado:** Streamable HTTP completo, instalación persistente y
-   matriz de clientes verificada.
-3. **v0.3.0 · M3 cerrado:** escritura atribuida, revocable y segura ante cortes.
-4. **v0.4.0 · M4 lectura:** `/mcp` universal, OAuth 2.1 y beta de sólo lectura.
-5. **v0.5.0 · beta persistente:** operación, privacidad, rollback y participantes
-   reales comprobados.
-6. **v0.6.0 · M5 opcional:** avisos federados sin convertir Conecta en memoria.
+1. **Governed contract:** SemVer, ES/EN documentation, and
+   internationalized public surfaces.
+2. **M2 complete:** full Streamable HTTP, persistent installation, and
+   verified client matrix.
+3. **M3 complete:** attributed, revocable writes that remain safe
+   across network cuts.
+4. **M4 read-only:** universal `/mcp`, OAuth 2.1, and a read-only beta.
+5. **Persistent beta:** proven operations, privacy, rollback, and real
+   participants.
+6. **Optional M5:** federated notifications without turning Conecta
+   into memory.
 
-Cada avance intermedio incrementa PATCH o MINOR según
-[`VERSIONING.md`](VERSIONING.md). Los números objetivo expresan el cierre de una
-capacidad; no autorizan a declararla disponible sin evidencia extremo a extremo.
+Each intermediate advancement increments PATCH or MINOR according to
+[`VERSIONING.md`](VERSIONING.md). Milestones do not reserve version numbers;
+capability is generally available only after end-to-end proof.

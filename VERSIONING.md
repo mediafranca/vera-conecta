@@ -1,31 +1,31 @@
-[English](VERSIONING.en.md)
+[Español](VERSIONING.es.md)
 
-# Versionado de Vera Conecta
+# Vera Conecta versioning
 
-Vera Conecta usa [SemVer](https://semver.org/lang/es/) y parte en `0.1.0`.
-**Cada avance integrado incrementa la versión**, aunque sólo modifique
-documentación. El PR declara el incremento y actualiza en el mismo commit:
+Vera Conecta follows [Semantic Versioning](https://semver.org/) and starts at
+`0.1.0`. **Every merged advancement increments the version**, including
+documentation-only changes. The PR declares the increment and updates together:
 
-1. `package.json` y `package-lock.json`;
-2. `src/version.ts`, que expone la versión en `/health` y en el landing;
-3. `CHANGELOG.md`, primero en español y luego en inglés.
+1. `package.json` and `package-lock.json`;
+2. `src/version.ts`, exposed by `/health` and the landing page;
+3. `CHANGELOG.md`, English first and Spanish second.
 
-## Regla de incremento
+## Increment rule
 
-- **PATCH** (`0.1.0 → 0.1.1`): documentación, traducción, operación o corrección
-  compatible que no añade una capacidad pública.
-- **MINOR** (`0.1.x → 0.2.0`): capacidad compatible, nuevo recorrido probado,
-  idioma nuevo o ampliación observable del contrato. Mientras el producto esté
-  bajo `1.0.0`, seguimos tratando la compatibilidad como obligación explícita.
-- **MAJOR** (`1.x → 2.0.0`): ruptura deliberada de protocolo o contrato público.
-  Antes de `1.0.0`, una ruptura exige al menos MINOR, guía de migración y ventana
-  de compatibilidad; no se esconde en PATCH.
+- **PATCH** (`0.1.0 → 0.1.1`): documentation, translation, operations, or a
+  compatible fix that adds no public capability.
+- **MINOR** (`0.1.x → 0.2.0`): compatible capability, newly proven journey,
+  additional language, or observable contract expansion. While the product is
+  below `1.0.0`, compatibility remains an explicit obligation.
+- **MAJOR** (`1.x → 2.0.0`): deliberate break in the public protocol or
+  contract. Before `1.0.0`, a break requires at least MINOR, a migration guide,
+  and a compatibility window; it never hides in PATCH.
 
-Un despliegue usa exactamente la versión integrada. Los hitos M0–M5 organizan
-el trabajo; no reemplazan SemVer. Puede haber varios PATCH dentro de un hito.
+A deployment uses the exact merged version. M0–M5 organize the work; they do
+not replace SemVer. A milestone can contain several PATCH releases.
 
-## Puerta automática
+## Automated gate
 
-`npm run check:version` comprueba coherencia local. En cada PR, CI compara la
-versión con la rama base y falla si no avanzó. La versión no se deriva del
-número de commits ni de la fecha: es una decisión revisable y auditable.
+`npm run check:version` checks local consistency. On every PR, CI compares the
+version with the base branch and fails when it did not advance. Version is not
+derived from commit count or date: it is a reviewable, auditable decision.
