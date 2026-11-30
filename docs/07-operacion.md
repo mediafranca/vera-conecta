@@ -1,5 +1,7 @@
 # Operación
 
+[English](en/07-operations.md)
+
 ## Objetivos iniciales
 
 - disponibilidad mensual piloto: 99,5 %;

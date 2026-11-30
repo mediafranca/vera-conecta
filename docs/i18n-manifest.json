@@ -1,0 +1,26 @@
+{
+  "canonicalLocale": "es",
+  "pairs": [
+    ["README.md", "README.en.md"],
+    ["ROADMAP.md", "ROADMAP.en.md"],
+    ["VERSIONING.md", "VERSIONING.en.md"],
+    ["docs/01-producto.md", "docs/en/01-product.md"],
+    ["docs/02-dominio-y-recorridos.md", "docs/en/02-domain-and-journeys.md"],
+    ["docs/03-arquitectura.md", "docs/en/03-architecture.md"],
+    ["docs/04-protocolo.md", "docs/en/04-transport-contracts.md"],
+    ["docs/05-seguridad-y-privacidad.md", "docs/en/05-security-and-privacy.md"],
+    ["docs/06-cloudflare.md", "docs/en/06-cloudflare.md"],
+    ["docs/07-operacion.md", "docs/en/07-operations.md"],
+    ["docs/08-allium-brief.md", "docs/en/08-allium-brief.md"],
+    ["docs/09-plan.md", "docs/en/09-roadmap.md"],
+    ["docs/10-fuentes.md", "docs/en/10-sources.md"],
+    ["docs/11-guia-de-uso.md", "docs/en/11-usage-guide.md"],
+    ["docs/12-despliegue-del-servicio.md", "docs/en/12-service-deployment.md"],
+    ["docs/13-publicacion-en-catalogos.md", "docs/en/13-catalog-publication.md"],
+    ["docs/i18n.md", "docs/en/i18n.md"],
+    ["docs/arquitectura-vera-conecta.html", "docs/en/architecture-vera-conecta.html"],
+    ["docs/decisions/0001-cloudflare-durable-objects.md", "docs/en/decisions/0001-cloudflare-durable-objects.md"],
+    ["docs/decisions/0002-relay-sin-grafo.md", "docs/en/decisions/0002-graphless-relay.md"],
+    ["docs/decisions/0003-autorizacion-sin-cuenta-mediafranca.md", "docs/en/decisions/0003-oauth-without-mediafranca-account.md"]
+  ]
+}

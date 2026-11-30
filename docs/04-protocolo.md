@@ -1,5 +1,7 @@
 # Contratos de transporte
 
+[English](en/04-transport-contracts.md)
+
 ## MCP público
 
 El piloto implementado recibe cada mensaje JSON-RPC por un POST nuevo y admite

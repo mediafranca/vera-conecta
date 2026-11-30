@@ -1,5 +1,7 @@
 # Brief de elicitación para Allium
 
+[English](en/08-allium-brief.md)
+
 Este documento prepara la conversación; no sustituye las especificaciones.
 Allium debe describir **qué garantiza Vera Conecta**, mientras
 `03-arquitectura.md` y `06-cloudflare.md` describen cómo pensamos implementarlo.

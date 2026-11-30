@@ -1,5 +1,7 @@
 # Modelo de dominio y recorridos
 
+[English](en/02-domain-and-journeys.md)
+
 ## Actores
 
 - **Persona propietaria:** controla su Vera y autoriza clientes.

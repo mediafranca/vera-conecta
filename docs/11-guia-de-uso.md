@@ -1,5 +1,7 @@
 # Guía de uso
 
+[English](en/11-usage-guide.md)
+
 Esta guía describe el piloto del servicio compartido
 `conecta.mediafranca.net`. El relay está en producción y Vera Desktop 0.6.11 o
 posterior contiene el conector. El bearer manual permite usar clientes que

@@ -1,5 +1,7 @@
 import { InstallationRelay, type Env } from "./installation-relay";
 import { landingResponse } from "./landing";
+import { localeFrom, localized } from "./i18n";
+import { VERSION } from "./version";
 
 export type { Env };
 export { InstallationRelay };
@@ -15,11 +17,11 @@ export default {
     const url = new URL(request.url);
 
     if (request.method === "GET" && url.pathname === "/health") {
-      return json(200, { service: "vera-conecta", status: "ok", protocol: 1 });
+      return json(200, { service: "vera-conecta", status: "ok", version: VERSION, protocol: 1 });
     }
 
     if (request.method === "GET" && url.pathname === "/") {
-      return landingResponse(url.hostname);
+      return landingResponse(request);
     }
 
     if (request.method === "POST" && url.pathname === "/pairings") {
@@ -138,7 +140,11 @@ export default {
 
     return json(501, {
       error: "not_implemented",
-      detail: "El relay permanece cerrado hasta que sus contratos estén especificados y probados.",
+      detail: localized(
+        localeFrom(request),
+        "El relay permanece cerrado hasta que sus contratos estén especificados y probados.",
+        "The relay remains closed until its contracts are specified and tested.",
+      ),
     });
   },
 } satisfies ExportedHandler<Env>;

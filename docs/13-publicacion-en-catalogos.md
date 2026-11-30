@@ -1,5 +1,7 @@
 # Publicación de Vera en catálogos
 
+[English](en/13-catalog-publication.md)
+
 ## Identidad publicable
 
 La ficha se llama **Vera**. Vera Conecta es el transporte remoto que permite que

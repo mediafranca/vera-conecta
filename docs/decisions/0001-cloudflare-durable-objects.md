@@ -1,5 +1,7 @@
 # ADR 0001: Cloudflare Workers + Durable Objects
 
+[English](../en/decisions/0001-cloudflare-durable-objects.md)
+
 Estado: aceptada provisionalmente para el piloto.
 
 Usaremos un Worker y un Durable Object SQLite por instalación, con WebSocket

@@ -1,6 +1,6 @@
 {
   "name": "vera-conecta",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "private": true,
   "type": "module",
   "description": "Relay soberano entre clientes MCP remotos y Vera Desktop",
@@ -12,7 +12,9 @@
     "dry-run": "wrangler deploy --env=\"\" --dry-run --outdir dist",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
-    "check": "npm run typecheck && npm test && npm run dry-run"
+    "check:version": "node scripts/check-version.mjs",
+    "check:i18n": "node scripts/check-i18n.mjs",
+    "check": "npm run check:version && npm run check:i18n && npm run typecheck && npm test && npm run dry-run"
   },
   "devDependencies": {
     "@cloudflare/vitest-pool-workers": "^0.22.0",

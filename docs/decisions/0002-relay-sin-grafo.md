@@ -1,5 +1,7 @@
 # ADR 0002: el relay no almacena el grafo
 
+[English](../en/decisions/0002-graphless-relay.md)
+
 Estado: aceptada.
 
 Vera Conecta persiste sólo estado de control. Las páginas, bloques, adjuntos,

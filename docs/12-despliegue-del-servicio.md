@@ -1,5 +1,7 @@
 # Despliegue del servicio
 
+[English](en/12-service-deployment.md)
+
 Esta guía es para quien opera el relay compartido de MediaFranca o decide
 autoalojar uno compatible. **No forma parte de la instalación normal de Vera.**
 

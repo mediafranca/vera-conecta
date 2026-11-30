@@ -1,5 +1,7 @@
 # Alcance y producto
 
+[English](en/01-product.md)
+
 ## En una frase
 
 Vera Conecta permite que clientes remotos autorizados —agentes MCP o

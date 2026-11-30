@@ -1,5 +1,7 @@
 # Fuentes técnicas
 
+[English](en/10-sources.md)
+
 Estas fuentes son normativas o documentación primaria. Las decisiones de
 producto están en los documentos del repositorio; un enlace no delega la
 decisión en el proveedor.

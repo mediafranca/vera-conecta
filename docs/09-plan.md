@@ -1,5 +1,7 @@
 # Plan de implementación
 
+[English](en/09-roadmap.md)
+
 ## Corte verificable · 29 de noviembre de 2026
 
 | Hito | Estado | Evidencia disponible | Falta para cerrarlo |
