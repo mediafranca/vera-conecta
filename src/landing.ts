@@ -2,157 +2,76 @@ import { localeFrom, type Locale } from "./i18n";
 import { VERSION } from "./version";
 
 type Copy = {
-  description: string;
-  ogDescription: string;
-  lead: string;
-  productionStatus: string;
-  stagingStatus: string;
-  productionDetail: string;
-  stagingDetail: string;
-  statusLabel: string;
-  howTitle: string;
-  howBody: string;
-  localTitle: string;
-  localBody: string;
-  authorityTitle: string;
-  authorityBody: string;
-  about: string;
-  code: string;
-  project: string;
-  language: string;
-  languageTarget: Locale;
-  version: string;
+  description: string; kicker: string; lead: string;
+  nav: { understand: string; connect: string; scenarios: string; projects: string };
+  status: { label: string; production: string; staging: string; productionDetail: string; stagingDetail: string };
+  understand: { title: string; intro: string; localTitle: string; local: string; relayTitle: string; relay: string; authorityTitle: string; authority: string };
+  route: { title: string; agent: string; relay: string; desktop: string; vera: string; a: string; b: string; c: string };
+  connect: { title: string; intro: string; steps: string[]; cliTitle: string; claude: string; codex: string; cliNote: string; verifyTitle: string; verify: string };
+  scenarios: { title: string; intro: string; hostedTitle: string; hosted: string; cliTitle: string; cli: string; localTitle: string; local: string; legacyTitle: string; legacy: string };
+  boundaries: { title: string; doesTitle: string; does: string[]; doesNotTitle: string; doesNot: string[] };
+  projects: { title: string; intro: string; vera: string; conecta: string; clip: string; source: string; docs: string };
+  footer: { initiative: string; statement: string; privacy: string; license: string; health: string; version: string; language: string; languageTarget: Locale };
 };
 
 const COPY: Record<Locale, Copy> = {
   es: {
-    description: "VERA Conecta transporta solicitudes autorizadas desde clientes de IA hacia una VERA que permanece en el equipo de su propietaria.",
-    ogDescription: "El relay compartido que vuelve alcanzable una VERA local sin alojar su biblioteca.",
-    lead: "Un puente opcional entre una VERA que permanece en tu equipo y los clientes MCP que viven en Internet.",
-    productionStatus: "Servicio comunitario disponible",
-    stagingStatus: "Entorno de prueba activo",
-    productionDetail: "Este origen enlaza instalaciones VERA con clientes MCP autorizados por sus propietarias.",
-    stagingDetail: "Este origen verifica el servicio antes de su publicación. No debe usarse todavía con bibliotecas reales.",
-    statusLabel: "Estado del servicio",
-    howTitle: "Cómo funciona",
-    howBody: "VERA Desktop abre una conexión saliente cifrada. No exige IP pública, puertos abiertos ni una cuenta de Cloudflare por persona.",
-    localTitle: "Qué permanece local",
-    localBody: "El corpus, sus objetos, su historia y las claves de los modelos permanecen en la VERA de su propietaria. El relay no los almacena.",
-    authorityTitle: "La URL no autoriza",
-    authorityBody: "Cada cliente necesita una credencial separada y revocable. Conocer la dirección pública de una instalación no permite leerla ni modificarla.",
-    about: "Acerca de VERA Conecta",
-    code: "Código y especificaciones",
-    project: "Proyecto VERA",
-    language: "English",
-    languageTarget: "en",
-    version: "Versión",
+    description: "VERA Conecta enlaza clientes MCP autorizados con una VERA local mediante OAuth, sin alojar su biblioteca.",
+    kicker: "Infraestructura comunitaria · MCP remoto con OAuth 2.1",
+    lead: "Tu VERA permanece en tu equipo. Conecta permite que un agente autorizado llegue a ella desde Internet, sin abrir puertos ni copiar el corpus a la nube.",
+    nav: { understand: "Qué hace", connect: "Conectar", scenarios: "Escenarios", projects: "Proyectos" },
+    status: { label: "Estado del servicio", production: "Servicio comunitario operativo", staging: "Entorno de prueba activo", productionDetail: "OAuth, consentimiento, tokens revocables y transporte MCP están disponibles en este origen.", stagingDetail: "Este origen valida versiones antes de producción. No lo uses con una biblioteca real salvo que estés probando el servicio." },
+    understand: { title: "Un puente, no otra biblioteca", intro: "VERA Conecta es el transporte remoto de VERA. La puerta MCP y las reglas del corpus siguen viviendo en VERA; Conecta sólo hace alcanzable esa puerta para una identidad que tú autorizas.", localTitle: "En tu equipo", local: "VERA Desktop conserva el corpus, objetos, historia, credenciales locales y autoridad. Abre una conexión WebSocket saliente; no necesita IP pública ni puertos domésticos.", relayTitle: "En el relay", relay: "Cloudflare termina TLS y el Worker encamina solicitudes mientras tu VERA está conectada. El relay no persiste páginas, bloques, prompts, respuestas MCP ni claves del proveedor de IA.", authorityTitle: "En cada agente", authority: "OAuth crea una identidad separada, con alcances visibles y revocables. Conocer la URL pública no autoriza nada; VERA decide cada operación y registra su procedencia." },
+    route: { title: "Recorrido de una solicitud", agent: "Agente en la nube o CLI", relay: "VERA Conecta", desktop: "VERA Desktop", vera: "VERA local", a: "HTTPS + OAuth", b: "enlace saliente", c: "MCP + identidad" },
+    connect: { title: "Conectar un agente", intro: "La entrada universal es https://conecta.mediafranca.net/mcp. No pegues tokens ni edites JSON cuando el cliente admita OAuth.", steps: ["Instala o actualiza VERA Desktop y abre la página MCP.", "Activa VERA Conecta y espera el estado conectado.", "Añade la URL MCP al cliente. Se abrirá el navegador y luego VERA Desktop.", "Revisa nombre, alcances y VERA de destino; aprueba o rechaza localmente.", "Ejecuta vera_quien_soy antes de leer o escribir. Revoca el acceso desde VERA cuando deje de ser necesario."], cliTitle: "Desde una CLI", claude: "Claude Code (Anthropic)", codex: "Codex CLI (OpenAI)", cliNote: "Ambos comandos registran un servidor Streamable HTTP. Si la autorización no se abre automáticamente, ejecuta claude mcp login vera o codex mcp login vera --oauth-client-registration dcr.", verifyTitle: "Primera comprobación", verify: "Pide al agente que ejecute vera_quien_soy. La respuesta debe mostrar la identidad y los alcances que acabas de autorizar; recién entonces busca o escribe." },
+    scenarios: { title: "Qué camino usar", intro: "Conecta resuelve el acceso remoto. No debe interponerse cuando el acceso ya es local, ni fingir compatibilidad donde un cliente aún no completa OAuth.", hostedTitle: "Agente alojado o catálogo", hosted: "Instala el plugin o conector de VERA y autoriza en el navegador. Es el recorrido sin secretos manuales previsto para ChatGPT, Claude y otros catálogos MCP. La publicación en cada catálogo se valida por separado.", cliTitle: "Agente desde terminal", cli: "Claude Code y Codex CLI pueden registrar la URL universal y completar OAuth. La configuración pertenece al cliente; el corpus continúa en VERA Desktop.", localTitle: "Agente en el mismo equipo", local: "Usa directamente la puerta MCP local de VERA. Conecta es innecesario cuando cliente y biblioteca comparten el equipo o una red privada ya gobernada.", legacyTitle: "Compatibilidad heredada", legacy: "La ruta individual heredada con bearer manual se conserva temporalmente para clientes sin OAuth. Es un fallback avanzado y deprecado, no el recorrido recomendado." },
+    boundaries: { title: "Capacidades y límites", doesTitle: "Conecta sí", does: ["transporta MCP con OAuth 2.1 y PKCE", "aísla instalaciones e identidades", "permite lectura, escritura y descarte sólo según los alcances concedidos", "ofrece revocación y tokens de acceso breves"], doesNotTitle: "Conecta no", doesNot: ["aloja ni sincroniza tu corpus", "guarda claves de OpenAI, Anthropic u otros modelos", "decide qué puede modificar un agente", "mantiene disponible la biblioteca cuando VERA Desktop está desconectada"] },
+    projects: { title: "Una familia, tres responsabilidades", intro: "Cada repositorio tiene una sola fuente de verdad. El plugin instalable vive junto a VERA; Conecta conserva únicamente el transporte remoto.", vera: "Corpus, puerta MCP, Desktop y plugin para agentes.", conecta: "OAuth, consentimiento, relay, aislamiento y operación Cloudflare.", clip: "Captura estrecha de páginas y selecciones, separada del acceso MCP general.", source: "Ver código", docs: "Documentación técnica" },
+    footer: { initiative: "Una infraestructura abierta de MediaFranca para la familia VERA.", statement: "La comodidad de red nunca se convierte en autoridad sobre la memoria.", privacy: "Privacidad y seguridad", license: "Código AGPL-3.0", health: "Estado técnico", version: "Versión", language: "English", languageTarget: "en" },
   },
   en: {
-    description: "VERA Conecta carries authorized requests from AI clients to a VERA that remains on its owner's computer.",
-    ogDescription: "The shared relay that makes a local VERA reachable without hosting its library.",
-    lead: "An optional bridge between a VERA that remains on your computer and MCP clients that live on the Internet.",
-    productionStatus: "Community service available",
-    stagingStatus: "Test environment active",
-    productionDetail: "This origin links VERA installations with MCP clients authorized by their owners.",
-    stagingDetail: "This origin verifies the service before publication. It must not yet be used with real libraries.",
-    statusLabel: "Service status",
-    howTitle: "How it works",
-    howBody: "VERA Desktop opens an encrypted outbound connection. It requires no public IP, open ports, or individual Cloudflare account.",
-    localTitle: "What stays local",
-    localBody: "The corpus, its objects, its history, and model keys remain in the owner's VERA. The relay does not store them.",
-    authorityTitle: "The URL does not authorize",
-    authorityBody: "Each client needs a separate, revocable credential. Knowing an installation's public address does not allow anyone to read or modify it.",
-    about: "About VERA Conecta",
-    code: "Code and specifications",
-    project: "VERA project",
-    language: "Español",
-    languageTarget: "es",
-    version: "Version",
+    description: "VERA Conecta links authorized MCP clients to a local VERA through OAuth without hosting its library.",
+    kicker: "Community infrastructure · remote MCP with OAuth 2.1",
+    lead: "Your VERA stays on your computer. Conecta lets an authorized agent reach it from the Internet without opening ports or copying the corpus to the cloud.",
+    nav: { understand: "What it does", connect: "Connect", scenarios: "Scenarios", projects: "Projects" },
+    status: { label: "Service status", production: "Community service operational", staging: "Test environment active", productionDetail: "OAuth, consent, revocable tokens, and MCP transport are available at this origin.", stagingDetail: "This origin validates releases before production. Do not use a real library here unless you are testing the service." },
+    understand: { title: "A bridge, not another library", intro: "VERA Conecta is VERA's remote transport. The MCP gateway and corpus rules still live in VERA; Conecta only makes that gateway reachable by an identity you authorize.", localTitle: "On your computer", local: "VERA Desktop keeps the corpus, objects, history, local credentials, and authority. It opens an outbound WebSocket; no public IP or home ports are required.", relayTitle: "At the relay", relay: "Cloudflare terminates TLS and the Worker routes requests while your VERA is connected. The relay does not persist pages, blocks, prompts, MCP responses, or AI-provider keys.", authorityTitle: "For each agent", authority: "OAuth creates a separate identity with visible, revocable scopes. Knowing the public URL grants nothing; VERA decides every operation and records its provenance." },
+    route: { title: "A request's path", agent: "Cloud or CLI agent", relay: "VERA Conecta", desktop: "VERA Desktop", vera: "Local VERA", a: "HTTPS + OAuth", b: "outbound link", c: "MCP + identity" },
+    connect: { title: "Connect an agent", intro: "The universal endpoint is https://conecta.mediafranca.net/mcp. Do not paste tokens or edit JSON when the client supports OAuth.", steps: ["Install or update VERA Desktop and open its MCP page.", "Enable VERA Conecta and wait for the connected state.", "Add the MCP URL to the client. Your browser and then VERA Desktop will open.", "Review the client name, scopes, and destination VERA; approve or deny locally.", "Run vera_quien_soy before reading or writing. Revoke access in VERA when it is no longer needed."], cliTitle: "From a CLI", claude: "Claude Code (Anthropic)", codex: "Codex CLI (OpenAI)", cliNote: "Both commands register a Streamable HTTP server. If authorization does not open automatically, run claude mcp login vera or codex mcp login vera --oauth-client-registration dcr.", verifyTitle: "First check", verify: "Ask the agent to run vera_quien_soy. The response must show the identity and scopes you just approved; only then search or write." },
+    scenarios: { title: "Choose the right path", intro: "Conecta solves remote access. It should not sit in the way when access is already local or claim compatibility before a client completes OAuth.", hostedTitle: "Hosted agent or catalog", hosted: "Install VERA's plugin or connector and authorize in the browser. This is the no-manual-secret journey intended for ChatGPT, Claude, and other MCP catalogs. Publication is validated separately in each catalog.", cliTitle: "Terminal agent", cli: "Claude Code and Codex CLI can register the universal URL and complete OAuth. Configuration belongs to the client; the corpus remains in VERA Desktop.", localTitle: "Agent on the same computer", local: "Use VERA's local MCP gateway directly. Conecta is unnecessary when the client and library share a computer or an already governed private network.", legacyTitle: "Legacy compatibility", legacy: "The legacy per-installation route with a manual bearer remains temporarily for clients without OAuth. It is an advanced, deprecated fallback—not the recommended journey." },
+    boundaries: { title: "Capabilities and limits", doesTitle: "Conecta does", does: ["transport MCP with OAuth 2.1 and PKCE", "isolate installations and identities", "allow read, write, and discard only within granted scopes", "provide revocation and short-lived access tokens"], doesNotTitle: "Conecta does not", doesNot: ["host or synchronize your corpus", "store OpenAI, Anthropic, or other model keys", "decide what an agent may change", "keep the library available while VERA Desktop is disconnected"] },
+    projects: { title: "One family, three responsibilities", intro: "Each repository has one source of truth. The installable plugin lives with VERA; Conecta owns remote transport only.", vera: "Corpus, MCP gateway, Desktop, and agent plugin.", conecta: "OAuth, consent, relay, isolation, and Cloudflare operations.", clip: "Narrow capture of pages and selections, separate from general MCP access.", source: "View source", docs: "Technical documentation" },
+    footer: { initiative: "Open infrastructure by MediaFranca for the VERA family.", statement: "Network convenience never becomes authority over memory.", privacy: "Privacy and security", license: "AGPL-3.0 code", health: "Technical status", version: "Version", language: "Español", languageTarget: "es" },
   },
 };
+
+const esc = (value: string) => value.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;");
+const list = (items: string[]) => items.map((item) => `<li>${esc(item)}</li>`).join("");
 
 function page(hostname: string, locale: Locale): string {
   const production = hostname === "conecta.mediafranca.net";
   const copy = COPY[locale];
-  const status = production ? copy.productionStatus : copy.stagingStatus;
-  const detail = production ? copy.productionDetail : copy.stagingDetail;
-
+  const status = production ? copy.status.production : copy.status.staging;
+  const detail = production ? copy.status.productionDetail : copy.status.stagingDetail;
   return `<!doctype html>
-<html lang="${locale}">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="color-scheme" content="light dark">
-<meta name="description" content="${copy.description}">
-<meta property="og:title" content="VERA Conecta">
-<meta property="og:description" content="${copy.ogDescription}">
-<link rel="alternate" hreflang="es" href="/?lang=es">
-<link rel="alternate" hreflang="en" href="/?lang=en">
-<link rel="alternate" hreflang="x-default" href="/?lang=es">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='14' fill='%23262626'/%3E%3Cpath d='M24.5 27L50 73L75.5 27' fill='none' stroke='%23F1F0EC' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='24.5' cy='27' r='8' fill='%23F1F0EC'/%3E%3Ccircle cx='50' cy='73' r='8' fill='%23F1F0EC'/%3E%3Ccircle cx='75.5' cy='27' r='8' fill='%23F1F0EC'/%3E%3C/svg%3E">
-<title>VERA Conecta</title>
+<html lang="${locale}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light dark"><meta name="description" content="${esc(copy.description)}"><meta property="og:title" content="VERA Conecta"><meta property="og:description" content="${esc(copy.description)}"><link rel="alternate" hreflang="es" href="/?lang=es"><link rel="alternate" hreflang="en" href="/?lang=en"><link rel="alternate" hreflang="x-default" href="/?lang=es"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='14' fill='%23161316'/%3E%3Cpath d='M24.5 27L50 73L75.5 27' fill='none' stroke='%23e7eae1' stroke-width='3.5'/%3E%3Ccircle cx='24.5' cy='27' r='8' fill='%23e7eae1'/%3E%3Ccircle cx='50' cy='73' r='8' fill='%23e7eae1'/%3E%3Ccircle cx='75.5' cy='27' r='8' fill='%23e7eae1'/%3E%3C/svg%3E"><title>VERA Conecta</title>
 <style>
-  :root { color-scheme: light dark; --bg: #e6ebe9; --bg-raised: #e8ebf1; --text: #454f6e; --text-dim: #6b7080; --rule: #d1d1d2; --accent: #a84a0b; font-family: "IBM Plex Sans", system-ui, sans-serif; }
-  @media (prefers-color-scheme: dark) { :root { --bg: #2e0024; --bg-raised: #351725; --text: #cde0cf; --text-dim: #a4a696; --rule: #24001c; --accent: #ee895d; } }
-  * { box-sizing: border-box; }
-  body { margin: 0; background: var(--bg); color: var(--text); font-size: 1rem; line-height: 1.55; }
-  main { width: min(100% - 2rem, 62rem); margin: 0 auto; padding: clamp(3rem, 9vw, 8rem) 0 3rem; }
-  header { max-width: 49rem; }
-  .brand { width: 6.25rem; height: 6.25rem; margin-bottom: 1.5rem; color: var(--text); }
-  h1 { margin: 0 0 1.25rem; font-size: clamp(2.4rem, 8vw, 5.7rem); font-weight: 400; letter-spacing: -0.045em; line-height: 0.95; }
-  .lead { max-width: 42rem; margin: 0; font-size: clamp(1.16rem, 2.5vw, 1.5rem); line-height: 1.38; }
-  .status { display: grid; grid-template-columns: minmax(10rem, 1fr) 3fr; gap: 1.5rem; margin: clamp(3rem, 7vw, 6rem) 0 0; padding: 1rem 0; border-block: 1px solid var(--rule); background: var(--bg-raised); }
-  .status p { margin: 0; padding-inline: 1rem; }
-  .status strong { font-weight: 600; }
-  .sections { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; margin-top: 4rem; border-top: 1px solid var(--rule); }
-  section { min-width: 0; padding: 1.25rem 1.5rem 2rem 0; border-bottom: 1px solid var(--rule); }
-  section + section { padding-left: 1.5rem; border-left: 1px solid var(--rule); }
-  h2 { margin: 0 0 1rem; color: var(--text-dim); font-size: 0.78rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; }
-  p { margin: 0 0 1rem; }
-  a { color: var(--accent); text-underline-offset: 0.18em; }
-  footer { display: flex; flex-wrap: wrap; gap: 0.75rem 1.5rem; margin-top: 3rem; color: var(--text-dim); font-size: 0.875rem; }
-  footer a { color: inherit; }
-  @media (max-width: 44rem) { .status { grid-template-columns: 1fr; gap: 0.5rem; } .sections { grid-template-columns: 1fr; } section, section + section { padding: 1.25rem 0; border-left: 0; } }
-</style>
-</head>
-<body>
-<main>
-  <header>
-    <svg class="brand" viewBox="0 0 24 24" role="img" aria-label="VERA"><path d="M5.88 6.48 12 17.52 18.12 6.48" fill="none" stroke="currentColor" stroke-width="0.84" stroke-linecap="round" stroke-linejoin="round"/><circle cx="5.88" cy="6.48" r="1.92" fill="currentColor"/><circle cx="12" cy="17.52" r="1.92" fill="currentColor"/><circle cx="18.12" cy="6.48" r="1.92" fill="currentColor"/></svg>
-    <h1>VERA Conecta</h1>
-    <p class="lead">${copy.lead}</p>
-  </header>
-  <div class="status" aria-label="${copy.statusLabel}"><p><strong>${status}</strong></p><p>${detail}</p></div>
-  <div class="sections">
-    <section><h2>${copy.howTitle}</h2><p>${copy.howBody}</p></section>
-    <section><h2>${copy.localTitle}</h2><p>${copy.localBody}</p></section>
-    <section><h2>${copy.authorityTitle}</h2><p>${copy.authorityBody}</p></section>
-  </div>
-  <footer>
-    <a href="https://vera.mediafranca.net/vera-conecta/">${copy.about}</a>
-    <a href="https://github.com/mediafranca/vera-conecta">${copy.code}</a>
-    <a href="https://github.com/mediafranca/vera">${copy.project}</a>
-    <a href="/?lang=${copy.languageTarget}" hreflang="${copy.languageTarget}">${copy.language}</a>
-    <span>${copy.version} ${VERSION}</span>
-  </footer>
-</main>
-</body>
-</html>`;
+:root{color-scheme:light dark;--bg:#e1e1df;--raised:#edede9;--text:#37483b;--dim:#6b7080;--rule:#00000012;--accent:#bf4040;--code:#d8d8d4;--max:76rem;font-family:"IBM Plex Sans","Helvetica Neue",Arial,sans-serif}@media(prefers-color-scheme:dark){:root{--bg:#161316;--raised:#272026;--text:#e7eae1c7;--dim:#a7b49d;--rule:#0a03005c;--accent:#fd8a58;--code:#201b20}}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font-size:1rem;line-height:1.744}a{color:var(--accent);text-decoration-thickness:.075em;text-underline-offset:.2em}a:hover{text-decoration-thickness:.13em}code{font-family:"IBM Plex Mono",ui-monospace,monospace}.shell{width:min(calc(100% - 2rem),var(--max));margin:auto}.topbar{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:4rem;border-bottom:1px solid var(--rule)}.wordmark{display:flex;align-items:center;gap:.7rem;color:var(--text);text-decoration:none;font-weight:600}.wordmark svg{width:1.8rem;height:1.8rem}nav{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:.35rem 1rem;font-size:.84rem}nav a{color:var(--dim);text-decoration:none}.hero{display:grid;grid-template-columns:minmax(0,2fr) minmax(15rem,1fr);gap:clamp(2rem,7vw,7rem);padding:clamp(4rem,10vw,9rem) 0 clamp(3rem,8vw,7rem)}.kicker,.eyebrow{margin:0 0 1rem;color:var(--dim);font-size:.76rem;font-weight:600;letter-spacing:.105em;text-transform:uppercase}h1{max-width:10ch;margin:0;font-size:clamp(3.3rem,9vw,8.2rem);font-weight:400;letter-spacing:-.052em;line-height:.88}.lead{max-width:39rem;margin:2rem 0 0;font-size:clamp(1.16rem,2.2vw,1.55rem);line-height:1.45}.status{align-self:end;padding:1.35rem 0;border-block:1px solid var(--rule)}.status strong{display:block;margin-bottom:.55rem}.status p{margin:0;color:var(--dim)}.dot{display:inline-block;width:.55rem;height:.55rem;margin-right:.55rem;border-radius:50%;background:var(--accent)}.band{border-top:1px solid var(--rule)}.section{padding:clamp(3.5rem,8vw,7rem) 0}.section-head{display:grid;grid-template-columns:1fr 2fr;gap:2rem;margin-bottom:3rem}h2{max-width:14ch;margin:0;font-size:clamp(2rem,5vw,4.25rem);font-weight:400;letter-spacing:-.038em;line-height:1}.section-intro{max-width:44rem;margin:0;font-size:1.13rem}.grid-3,.grid-4,.grid-2{display:grid;border-top:1px solid var(--rule)}.grid-3{grid-template-columns:repeat(3,1fr)}.grid-4{grid-template-columns:repeat(4,1fr)}.grid-2{grid-template-columns:repeat(2,1fr)}.card{min-width:0;padding:1.5rem 1.5rem 1.5rem 0;border-bottom:1px solid var(--rule)}.card+.card{padding-left:1.5rem;border-left:1px solid var(--rule)}.card h3{margin:0 0 .8rem;font-size:1rem}.card p{margin:0;color:var(--dim)}.route{display:grid;grid-template-columns:repeat(7,auto);align-items:center;gap:1rem;margin-top:3rem;padding:1.5rem;background:var(--raised);overflow-x:auto}.node{min-width:8rem;text-align:center;font-weight:600}.edge{min-width:5.5rem;color:var(--dim);text-align:center;font-size:.76rem}.edge:after{content:"→";display:block;color:var(--accent);font-size:1.4rem;line-height:1}.steps{counter-reset:steps;display:grid;grid-template-columns:repeat(5,1fr);margin:0 0 3rem;padding:0;list-style:none;border-top:1px solid var(--rule)}.steps li{counter-increment:steps;padding:1.35rem 1.25rem 1.35rem 0;border-bottom:1px solid var(--rule)}.steps li+li{padding-left:1.25rem;border-left:1px solid var(--rule)}.steps li:before{content:counter(steps,decimal-leading-zero);display:block;margin-bottom:1.4rem;color:var(--accent);font-family:"IBM Plex Mono",ui-monospace,monospace}.commands{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--rule);border:1px solid var(--rule)}.command{min-width:0;padding:1.25rem;background:var(--raised)}.command strong{display:block;margin-bottom:.8rem}pre{margin:0;padding:1rem;background:var(--code);overflow-x:auto;font-size:.82rem;line-height:1.5;white-space:pre-wrap;word-break:break-word}.note{margin:1rem 0 0;color:var(--dim);font-size:.88rem}.verify{margin-top:2rem;padding:1.25rem;border-left:.22rem solid var(--accent);background:var(--raised)}.verify strong{display:block;margin-bottom:.35rem}.verify p{margin:0}.plain-list{margin:0;padding-left:1.2rem}.plain-list li+li{margin-top:.55rem}.repo-name{display:block;margin-bottom:.65rem;font-size:1.15rem;font-weight:600}.repo-links{display:flex;gap:1rem;margin-top:1rem;font-size:.82rem}footer{padding:3rem 0;border-top:1px solid var(--rule);color:var(--dim);font-size:.86rem}.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:2rem}.footer-grid p{margin:0 0 .7rem}.footer-links{display:flex;flex-direction:column;align-items:flex-start;gap:.45rem}.footer-meta{text-align:right}@media(max-width:58rem){.hero,.section-head{grid-template-columns:1fr}.status{max-width:34rem}.grid-4,.steps{grid-template-columns:repeat(2,1fr)}.steps li:nth-child(3){border-left:0;padding-left:0}.route{grid-template-columns:1fr}.edge:after{content:"↓"}}@media(max-width:42rem){.topbar{align-items:flex-start;padding:1rem 0}nav{max-width:12rem}.grid-3,.grid-4,.grid-2,.commands,.steps,.footer-grid{grid-template-columns:1fr}.card,.card+.card,.steps li,.steps li+li,.steps li:nth-child(3){padding:1.25rem 0;border-left:0}.footer-meta{text-align:left}h1{font-size:clamp(3.2rem,20vw,5.2rem)}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style></head><body><div class="shell"><div class="topbar"><a class="wordmark" href="#top" aria-label="VERA Conecta"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.88 6.48 12 17.52 18.12 6.48" fill="none" stroke="currentColor" stroke-width=".84"/><circle cx="5.88" cy="6.48" r="1.92" fill="currentColor"/><circle cx="12" cy="17.52" r="1.92" fill="currentColor"/><circle cx="18.12" cy="6.48" r="1.92" fill="currentColor"/></svg><span>VERA Conecta</span></a><nav aria-label="${locale === "es" ? "Secciones" : "Sections"}"><a href="#que-hace">${copy.nav.understand}</a><a href="#conectar">${copy.nav.connect}</a><a href="#escenarios">${copy.nav.scenarios}</a><a href="#proyectos">${copy.nav.projects}</a><a href="/?lang=${copy.footer.languageTarget}" hreflang="${copy.footer.languageTarget}">${copy.footer.language}</a></nav></div><main id="top"><header class="hero"><div><p class="kicker">${copy.kicker}</p><h1>VERA<br>Conecta</h1><p class="lead">${copy.lead}</p></div><aside class="status" aria-label="${copy.status.label}"><strong><span class="dot"></span>${status}</strong><p>${detail}</p></aside></header></main></div>
+<section id="que-hace" class="band"><div class="shell section"><div class="section-head"><h2>${copy.understand.title}</h2><p class="section-intro">${copy.understand.intro}</p></div><div class="grid-3"><article class="card"><h3>${copy.understand.localTitle}</h3><p>${copy.understand.local}</p></article><article class="card"><h3>${copy.understand.relayTitle}</h3><p>${copy.understand.relay}</p></article><article class="card"><h3>${copy.understand.authorityTitle}</h3><p>${copy.understand.authority}</p></article></div><p class="eyebrow" style="margin-top:3rem">${copy.route.title}</p><div class="route" role="img" aria-label="${copy.route.title}"><div class="node">${copy.route.agent}</div><div class="edge">${copy.route.a}</div><div class="node">${copy.route.relay}</div><div class="edge">${copy.route.b}</div><div class="node">${copy.route.desktop}</div><div class="edge">${copy.route.c}</div><div class="node">${copy.route.vera}</div></div></div></section>
+<section id="conectar" class="band"><div class="shell section"><div class="section-head"><h2>${copy.connect.title}</h2><p class="section-intro">${copy.connect.intro}</p></div><ol class="steps">${list(copy.connect.steps)}</ol><p class="eyebrow">${copy.connect.cliTitle}</p><div class="commands"><div class="command"><strong>${copy.connect.claude}</strong><pre><code>claude mcp add --transport http --scope user vera \\
+  https://conecta.mediafranca.net/mcp
+claude mcp login vera</code></pre></div><div class="command"><strong>${copy.connect.codex}</strong><pre><code>codex mcp add vera \\
+  --url https://conecta.mediafranca.net/mcp \\
+  --oauth-client-registration dcr \\
+  --oauth-resource https://conecta.mediafranca.net/mcp</code></pre></div></div><p class="note">${copy.connect.cliNote}</p><div class="verify"><strong>${copy.connect.verifyTitle}</strong><p>${copy.connect.verify}</p></div></div></section>
+<section id="escenarios" class="band"><div class="shell section"><div class="section-head"><h2>${copy.scenarios.title}</h2><p class="section-intro">${copy.scenarios.intro}</p></div><div class="grid-4"><article class="card"><h3>${copy.scenarios.hostedTitle}</h3><p>${copy.scenarios.hosted}</p></article><article class="card"><h3>${copy.scenarios.cliTitle}</h3><p>${copy.scenarios.cli}</p></article><article class="card"><h3>${copy.scenarios.localTitle}</h3><p>${copy.scenarios.local}</p></article><article class="card"><h3>${copy.scenarios.legacyTitle}</h3><p>${copy.scenarios.legacy}</p></article></div></div></section>
+<section class="band"><div class="shell section"><div class="section-head"><h2>${copy.boundaries.title}</h2><div></div></div><div class="grid-2"><article class="card"><h3>${copy.boundaries.doesTitle}</h3><ul class="plain-list">${list(copy.boundaries.does)}</ul></article><article class="card"><h3>${copy.boundaries.doesNotTitle}</h3><ul class="plain-list">${list(copy.boundaries.doesNot)}</ul></article></div></div></section>
+<section id="proyectos" class="band"><div class="shell section"><div class="section-head"><h2>${copy.projects.title}</h2><p class="section-intro">${copy.projects.intro}</p></div><div class="grid-3"><article class="card"><span class="repo-name">VERA</span><p>${copy.projects.vera}</p><div class="repo-links"><a href="https://github.com/mediafranca/vera">${copy.projects.source}</a><a href="https://vera.mediafranca.net/">${copy.projects.docs}</a></div></article><article class="card"><span class="repo-name">VERA Conecta</span><p>${copy.projects.conecta}</p><div class="repo-links"><a href="https://github.com/mediafranca/vera-conecta">${copy.projects.source}</a><a href="https://github.com/mediafranca/vera-conecta/tree/main/docs">${copy.projects.docs}</a></div></article><article class="card"><span class="repo-name">VERA Clip</span><p>${copy.projects.clip}</p><div class="repo-links"><a href="https://github.com/mediafranca/vera-clip">${copy.projects.source}</a></div></article></div></div></section>
+<footer><div class="shell footer-grid"><div><p><strong>${copy.footer.initiative}</strong></p><p>${copy.footer.statement}</p></div><div class="footer-links"><a href="https://github.com/mediafranca/vera-conecta/blob/main/docs/${locale === "es" ? "05-seguridad-y-privacidad.md" : "en/05-security-and-privacy.md"}">${copy.footer.privacy}</a><a href="https://github.com/mediafranca/vera-conecta/blob/main/LICENSE">${copy.footer.license}</a><a href="/health">${copy.footer.health}</a></div><div class="footer-meta"><p>${copy.footer.version} ${VERSION}</p><p><a href="/?lang=${copy.footer.languageTarget}" hreflang="${copy.footer.languageTarget}">${copy.footer.language}</a></p><p>© MediaFranca</p></div></div></footer></body></html>`;
 }
 
 export function landingResponse(request: Request): Response {
   const locale = localeFrom(request);
-  return new Response(page(new URL(request.url).hostname, locale), {
-    status: 200,
-    headers: {
-      "content-type": "text/html; charset=utf-8",
-      "content-language": locale,
-      "cache-control": "public, max-age=300",
-      vary: "accept-language",
-      "content-security-policy": "default-src 'none'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'; frame-ancestors 'none'",
-      "referrer-policy": "no-referrer",
-      "x-content-type-options": "nosniff",
-      "x-frame-options": "DENY",
-    },
-  });
+  return new Response(page(new URL(request.url).hostname, locale), { status: 200, headers: { "content-type": "text/html; charset=utf-8", "content-language": locale, "cache-control": "public, max-age=300", vary: "accept-language", "content-security-policy": "default-src 'none'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'; frame-ancestors 'none'", "referrer-policy": "no-referrer", "x-content-type-options": "nosniff", "x-frame-options": "DENY" } });
 }

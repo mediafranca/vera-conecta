@@ -39,9 +39,9 @@ Wrangler secrets, or installation configuration.
 | Layer | Implemented | Next gate | Catalog requirement |
 |---|---|---|---|
 | Vera | governed MCP tools and base annotations | audit mixed operations | exact title, schema, and effect per tool |
-| Vera Desktop | outbound link, secure custody, clients, revocation, and OAuth decisions through `vera://` | test the installed package | understandable connection and revocation |
-| Vera Conecta | per-installation relay, legacy bearer, universal `/mcp`, discovery, PKCE, refresh, and isolation | deploy and test real clients | stable HTTPS, discovery, PKCE, and scopes |
-| Vera plugin | package, skill, and universal MCP | icons, demo, and real-endpoint validation | ZIP/repo, legal pages, support, and evidence |
+| Vera Desktop | outbound link, secure custody, clients, revocation, and OAuth decisions through `vera://` | test another persistent installation | understandable connection and revocation |
+| Vera Conecta | relay, legacy bearer, universal `/mcp`, discovery, PKCE, refresh, and isolation deployed | test real hosted clients | stable HTTPS, discovery, PKCE, and scopes |
+| Vera plugin | package, skill, and universal MCP | icons, demo, and per-catalog publication | ZIP/repo, legal pages, support, and evidence |
 
 ## Universal endpoint
 
@@ -67,16 +67,16 @@ fixed bearer is not the public onboarding ceremony.
 
 ## Gates before submission
 
-1. Deploy `/mcp`, OAuth, PKCE, discovery, and explicit Vera selection.
-2. Test two installations, revocation, disconnection, expiration, and refresh.
-3. Run the real journey in ChatGPT and Claude; one does not prove the other.
-4. Enable writes only afterward; then test uncertain outcomes and no retry under
+1. Run the real journey in ChatGPT and Claude; one does not prove the other.
+2. Test another persistent installation, revocation, disconnection, expiration,
+   and refresh.
+3. Audit writes; test uncertain outcomes and no retry under
    network cuts.
-5. Maintain a demonstration Vera with synthetic data and controlled reset.
-6. Audit tools and separate read, write, and discard where a surface mixes them.
-7. Publish and review product, support, privacy, and terms.
-8. Validate the `mediafranca/vera` package and record the review journey.
-9. Publish MCP Registry before projecting the same contract to every catalog.
+4. Maintain a demonstration Vera with synthetic data and controlled reset.
+5. Audit tools and separate read, write, and discard where a surface mixes them.
+6. Publish and review product, support, privacy, and terms.
+7. Validate the `mediafranca/vera` package and record the review journey.
+8. Publish MCP Registry before projecting the same contract to every catalog.
 
 Static validation does not count as a publishable service. The first closure
 requires a catalog client to complete OAuth, run `vera_quien_soy` and

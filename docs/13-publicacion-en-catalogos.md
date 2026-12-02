@@ -40,9 +40,9 @@ código del Worker, secretos de Wrangler o configuración de una instalación.
 | Capa | Implementado | Puerta siguiente | Exigencia de catálogo |
 |---|---|---|---|
 | Vera | herramientas MCP gobernadas y anotaciones base | auditar operaciones mixtas | títulos, schemas y efectos exactos por herramienta |
-| Vera Desktop | enlace saliente, custodia segura, clientes, revocación y decisión OAuth mediante enlace `vera://` | probar el paquete instalado | conexión y revocación comprensibles |
-| Vera Conecta | relay por instalación, bearer legado, `/mcp` universal, discovery, PKCE, refresh y aislamiento | desplegar y probar clientes reales | HTTPS estable, discovery, PKCE y scopes |
-| Plugin de Vera | paquete, skill y MCP universal | iconos, demo y validación contra endpoint real | ZIP/repo, legales, soporte y evidencia |
+| Vera Desktop | enlace saliente, custodia segura, clientes, revocación y decisión OAuth mediante enlace `vera://` | probar otra instalación persistente | conexión y revocación comprensibles |
+| Vera Conecta | relay, bearer legado, `/mcp` universal, discovery, PKCE, refresh y aislamiento desplegados | probar clientes alojados reales | HTTPS estable, discovery, PKCE y scopes |
+| Plugin de Vera | paquete, skill y MCP universal | iconos, demo y publicación por catálogo | ZIP/repo, legales, soporte y evidencia |
 
 ## Endpoint universal
 
@@ -68,17 +68,17 @@ catálogo y un bearer fijo no es la ceremonia pública de incorporación.
 
 ## Puertas antes de enviar
 
-1. Desplegar `/mcp`, OAuth, PKCE, discovery y selección explícita de Vera.
-2. Probar dos instalaciones, revocación, desconexión y expiración/refresh.
-3. Ejecutar el recorrido real en ChatGPT y Claude; uno no prueba al otro.
-4. Habilitar escritura sólo después; entonces probar resultado incierto y
+1. Probar el recorrido real en ChatGPT y Claude; uno no prueba al otro.
+2. Probar otra instalación persistente, revocación, desconexión y
+   expiración/refresh.
+3. Auditar escritura; probar resultado incierto y
    no-reintento ante cortes de red.
-5. Mantener una Vera de demostración con datos sintéticos y reinicio controlado.
-6. Auditar herramientas y separar lectura, escritura y descarte cuando se
+4. Mantener una Vera de demostración con datos sintéticos y reinicio controlado.
+5. Auditar herramientas y separar lectura, escritura y descarte cuando se
    mezclen en una misma superficie.
-7. Publicar y revisar producto, soporte, privacidad y términos.
-8. Validar el paquete de `mediafranca/vera` y grabar el recorrido de revisión.
-9. Publicar MCP Registry antes de proyectar el mismo contrato a cada catálogo.
+6. Publicar y revisar producto, soporte, privacidad y términos.
+7. Validar el paquete de `mediafranca/vera` y grabar el recorrido de revisión.
+8. Publicar MCP Registry antes de proyectar el mismo contrato a cada catálogo.
 
 Una validación estática no cuenta como servicio publicable. El primer cierre
 exige que un cliente del catálogo complete OAuth, ejecute `vera_quien_soy` y
