@@ -12,13 +12,19 @@ describe("página pública en la raíz", () => {
     const body = await response.text();
     expect(body).toContain("VERA Conecta");
     expect(body).toContain("Entorno de prueba activo");
-    expect(body).toContain("El corpus, sus objetos, su historia");
-    expect(body).toContain("La URL no autoriza");
-    expect(body).toContain('aria-label="VERA"');
+    expect(body).toContain("Un puente, no otra biblioteca");
+    expect(body).toContain("Conectar un agente");
+    expect(body).toContain("Claude Code (Anthropic)");
+    expect(body).toContain("Codex CLI (OpenAI)");
+    expect(body).toContain("VERA Clip");
+    expect(body).toContain("La comodidad de red nunca se convierte");
+    expect(body).toContain("--bg:#e1e1df");
+    expect(body).toContain("--accent:#fd8a58");
+    expect(body).toContain('aria-label="VERA Conecta"');
     expect(body).toContain('rel="icon"');
     expect(body).toContain('name="description"');
     expect(body).toContain('hreflang="en"');
-    expect(body).toContain("Versión 0.3.1");
+    expect(body).toContain("Versión 0.3.2");
     expect(body).not.toContain("<script");
   });
 
@@ -30,9 +36,12 @@ describe("página pública en la raíz", () => {
     const body = await response.text();
     expect(body).toContain('<html lang="en">');
     expect(body).toContain("Test environment active");
-    expect(body).toContain("What stays local");
+    expect(body).toContain("A bridge, not another library");
+    expect(body).toContain("Connect an agent");
+    expect(body).toContain("Capabilities and limits");
+    expect(body).toContain("Open infrastructure by MediaFranca");
     expect(body).toContain('href="/?lang=es"');
-    expect(body).toContain("Version 0.3.1");
+    expect(body).toContain("Version 0.3.2");
   });
 
   it("el parámetro de idioma prevalece sobre Accept-Language", async () => {
@@ -46,7 +55,7 @@ describe("página pública en la raíz", () => {
   it("distingue el dominio productivo", async () => {
     const response = await SELF.fetch("https://conecta.mediafranca.net/");
     expect(response.status).toBe(200);
-    expect(await response.text()).toContain("Servicio comunitario disponible");
+    expect(await response.text()).toContain("Servicio comunitario operativo");
   });
 
   it("no interfiere con las rutas del relay", async () => {

@@ -2,104 +2,94 @@
 
 [English](en/11-usage-guide.md)
 
-Esta guía describe el piloto del servicio compartido
-`conecta.mediafranca.net`. El relay está en producción y Vera Desktop 0.6.11 o
-posterior contiene el conector. El bearer manual permite usar clientes que
-acepten una URL MCP remota y una cabecera fija; OAuth 2.1 todavía no está
-disponible.
+VERA Conecta permite que un cliente MCP remoto llegue a una VERA local sin
+abrir puertos ni alojar el corpus en la nube. La entrada recomendada es
+`https://conecta.mediafranca.net/mcp`.
+
+El cliente descubre OAuth 2.1, abre el consentimiento en VERA Desktop y recibe
+una credencial revocable. No se copian secretos ni se edita JSON cuando el
+cliente admite OAuth.
 
 ## Qué necesitas
 
-- Vera Desktop 0.6.11 o posterior;
-- una cuenta o suscripción en un cliente de IA compatible con MCP remoto;
-- conexión a Internet mientras quieras que esa IA llegue a tu biblioteca.
+- VERA Desktop 0.10.20 o posterior;
+- VERA Conecta activo y **conectado** en la página MCP;
+- un cliente compatible con MCP remoto Streamable HTTP y OAuth;
+- Internet mientras el cliente necesite alcanzar la biblioteca.
 
-No necesitas cuenta Cloudflare, dominio, IP pública, Tailscale ni terminal. Vera
-Conecta tampoco pide la clave de OpenAI, Anthropic u otro proveedor.
+No necesitas cuenta Cloudflare, dominio, IP pública, Tailscale ni clave API de
+OpenAI, Anthropic u otro proveedor.
 
-## Recorrido
+## Recorrido recomendado
 
-```mermaid
-sequenceDiagram
-    actor P as Persona
-    participant V as Vera Desktop
-    participant C as conecta.mediafranca.net
-    participant IA as Cliente de IA
-
-    P->>V: activa Vera Conecta
-    V->>C: empareja la instalación
-    V->>C: abre un enlace saliente
-    P->>V: nombra la IA y concede alcances
-    V-->>P: muestra URL y credencial una vez
-    P->>IA: configura el servidor MCP
-    IA->>C: presenta su credencial
-    C->>V: transporta la solicitud
-    V-->>IA: responde con la identidad autorizada
-    P->>V: revoca cuando ya no lo necesita
-```
-
-1. Abre la página **MCP** —la puerta de Vera— en Vera Desktop.
-2. En **Vera Conecta**, elige **activar Vera Conecta**.
-3. Espera el estado **conectado**.
-4. Nombra el cliente —por ejemplo, “Claude del notebook”— y concede sólo los
-   alcances necesarios: lectura, escritura o borrado de lo propio.
-5. Vera muestra una URL MCP y una credencial una sola vez. Guárdala en el
-   cliente; no la pegues en notas, chats ni capturas.
+1. Abre la página **MCP** en VERA Desktop.
+2. Activa **VERA Conecta** y espera el estado **conectado**.
+3. Añade la URL universal al cliente.
+4. El navegador abre VERA Desktop mediante `vera://`. Revisa el cliente, la
+   VERA de destino y los alcances solicitados.
+5. Aprueba o rechaza localmente. Cada cliente obtiene una identidad separada.
 6. Ejecuta `vera_quien_soy` y comprueba identidad y alcances antes de leer o
    escribir.
-7. Vuelve a la misma página para revisar los accesos y revocar cualquiera sin
-   afectar a los demás.
+7. Revoca el cliente desde VERA cuando deje de ser necesario.
 
-## Claude: piloto con bearer
+## Claude Code (Anthropic)
 
-El piloto ya implementado entrega:
+```sh
+claude mcp add --transport http --scope user vera \
+  https://conecta.mediafranca.net/mcp
+claude mcp login vera
+```
 
-- URL: `https://conecta.mediafranca.net/v/<id-publico>/mcp`;
-- cabecera `authorization`;
-- valor `Bearer <credencial-mostrada-por-Vera>`.
+## Codex CLI (OpenAI)
 
-La credencial dura hasta 90 días, pero puede revocarse inmediatamente desde
-Vera Desktop.
+```sh
+codex mcp add vera \
+  --url https://conecta.mediafranca.net/mcp \
+  --oauth-client-registration dcr \
+  --oauth-resource https://conecta.mediafranca.net/mcp
+```
 
-## ChatGPT: requiere OAuth
+Si el navegador no se abre, ejecuta
+`codex mcp login vera --oauth-client-registration dcr`.
 
-ChatGPT no forma parte todavía del piloto de usuario final. Vera Conecta deberá
-publicar descubrimiento y autorización OAuth 2.1 para que la persona pueda
-aprobar el acceso desde Vera Desktop sin crear una cuenta MediaFranca. No se
-debe reutilizar el bearer manual en un formulario que no permita custodiarlo o
-revocarlo correctamente.
+Estos comandos fueron contrastados con las CLI instaladas. La compatibilidad
+de un producto alojado o catálogo se prueba por separado: compartir el estándar
+MCP no demuestra que su interfaz complete la misma ceremonia OAuth.
 
-## Qué significan los alcances
+## Escenarios
+
+- **Agente alojado o catálogo.** Instala el plugin o conector de VERA y autoriza
+  en el navegador. El paquete canónico vive en
+  `mediafranca/vera/packages/agent-plugin`; cada catálogo exige su propia
+  revisión y publicación.
+- **Agente en el mismo equipo.** Usa directamente la puerta MCP local de VERA.
+  Conecta es innecesario cuando cliente y biblioteca ya comparten el equipo o
+  una red privada gobernada.
+- **Cliente sin OAuth.** La ruta `/v/<id-publico>/mcp` con bearer manual se
+  conserva temporalmente como fallback deprecado. La credencial dura hasta 90
+  días y puede revocarse desde VERA Desktop.
+
+## Alcances
 
 - **Lectura:** buscar, recorrer y consultar el corpus.
-- **Escritura:** proponer o ejecutar operaciones de escritura según las reglas
-  y cercos de Vera.
-- **Borrado de lo propio:** retirar contenido creado por esa identidad cuando la
-  herramienta y la credencial local lo permitan. Debe concederse sólo cuando
-  sea imprescindible.
+- **Escritura:** ejecutar operaciones según las reglas y cercos de VERA.
+- **Descarte de lo propio:** retirar contenido creado por esa identidad cuando
+  la herramienta y la credencial local lo permitan.
 
-Vera no confía en el nombre declarado por la IA: la credencial local y sus
-alcances mandan en cada operación.
+La credencial local y sus alcances mandan; el nombre que declara la IA no
+autoriza nada. VERA registra la procedencia de cada operación.
 
-## Si Vera está cerrada o desconectada
+## Desconexión, privacidad e incidentes
 
-El relay no conserva una copia utilizable de la biblioteca. El cliente recibe
-un error explícito y debe esperar a que Vera Desktop vuelva a conectarse. Una
-escritura cuyo resultado sea incierto no se presenta como exitosa.
+El relay no conserva una copia utilizable de la biblioteca. Si VERA Desktop se
+desconecta, el cliente recibe un error explícito. Una escritura incierta nunca
+se presenta como exitosa.
 
-## Privacidad en lenguaje directo
+El contenido cruza TLS y pasa transitoriamente por Cloudflare y el relay.
+Conecta no lo persiste ni lo incorpora a logs de aplicación, pero no ofrece
+cifrado de extremo a extremo invisible al operador. También rigen las
+condiciones del proveedor de IA elegido.
 
-El contenido cruza cifrado por TLS y pasa transitoriamente por Cloudflare y el
-relay. Vera Conecta no lo persiste ni lo incorpora a logs de aplicación, pero
-no ofrece cifrado de extremo a extremo invisible al operador. La conversación
-y el tratamiento posterior también dependen de las condiciones del proveedor
-de IA escogido.
-
-## Revocar o contener un incidente
-
-1. Revoca el cliente desde la página **MCP** de Vera.
-2. Si no reconoces varios accesos, revoca cada uno y cierra Vera Desktop para
-   cortar temporalmente el enlace completo.
-3. No reutilices la credencial mostrada una vez.
-4. Si una operación pudo quedar en estado incierto, revisa su procedencia en
-   Vera antes de repetirla.
+Revoca accesos desde la página MCP. Si varios son desconocidos, revoca cada uno
+y cierra VERA Desktop para cortar temporalmente el enlace. Revisa la
+procedencia antes de repetir una operación que pudo terminar en estado incierto.

@@ -112,35 +112,40 @@ El relay opera en producción en
 - interfaz Desktop para activar Conecta, autorizar, listar y revocar clientes;
 - paso extremo a extremo cliente → relay → Desktop → MCP local → VERA;
 - canal estrecho para VERA Clip, separado del acceso MCP general;
-- 58 pruebas del relay y el empaquetado completo de VERA Desktop verificados.
+- OAuth 2.1 con discovery, registro dinámico, PKCE, access/refresh tokens y
+  consentimiento visible dentro de VERA Desktop;
+- suite completa del relay y empaquetado de VERA Desktop verificados.
 
 El recorrido productivo se verificó con dos instalaciones VERA efímeras:
 emparejamiento, WebSocket saliente, lectura MCP real, aislamiento, revocación,
 desconexión y reconexión. El corpus permaneció local y las instalaciones de
 prueba fueron revocadas.
 
-OAuth 2.1, PKCE y el consentimiento dentro de Vera Desktop ya están
-implementados y probados localmente. Faltan el KV y despliegue productivos, la
-prueba con una instalación persistente de otra persona y las puertas de
-seguridad de la beta.
+OAuth 2.1, PKCE y el consentimiento dentro de VERA Desktop están desplegados.
+El recorrido productivo se verificó con registro dinámico, aprobación local,
+access/refresh tokens, una solicitud MCP real y revocación. Falta probar cada
+cliente alojado y catálogo en su interfaz real; un recorrido sintético no
+sustituye esas revisiones.
 
 El estado y la evidencia de cada hito están separados en el
 [plan de implementación](docs/09-plan.md): una capacidad parcial en tests no se
 presenta como terminada ni como disponible para uso general.
 
-La ruta productiva actual `https://conecta.mediafranca.net/v/<id>/mcp` es el
-piloto manual por instalación. La publicación en catálogos requiere una entrada
-universal `https://conecta.mediafranca.net/mcp` donde OAuth seleccione la VERA
-autorizada. Esa entrada está implementada en `0.3.0`, pero aún no desplegada.
+La entrada recomendada es `https://conecta.mediafranca.net/mcp`: OAuth selecciona
+la VERA autorizada sin copiar secretos. La ruta individual
+`https://conecta.mediafranca.net/v/<id>/mcp` con bearer se conserva como fallback
+deprecado para clientes que todavía no completan OAuth.
 
-### Compatibilidad prevista
+### Compatibilidad
 
-- **Claude con cabecera fija:** el piloto bearer está implementado y publicado;
-  requiere VERA Desktop 0.6.11 o posterior.
-- **ChatGPT:** el flujo OAuth 2.1 está implementado; falta desplegarlo y probar
-  la ceremonia real del producto.
-- **Otros clientes MCP:** dependerá de que admitan MCP remoto con bearer fijo o
-  OAuth 2.1. Cada cliente debe verificarse expresamente.
+- **Claude Code:** la CLI admite MCP remoto y OAuth; la guía incluye los
+  comandos de alta y login.
+- **Codex CLI:** la CLI admite Streamable HTTP, DCR y login OAuth; la guía
+  incluye el comando reproducible.
+- **ChatGPT, Claude alojado y otros catálogos:** la infraestructura está lista;
+  falta validar y publicar el paquete en cada producto real.
+- **Clientes sin OAuth:** pueden usar temporalmente el bearer heredado por
+  instalación, con revocación desde VERA Desktop.
 
 ## Principios
 

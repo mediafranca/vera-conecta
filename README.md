@@ -113,31 +113,37 @@ reports protocol 1 and the deployed SemVer. Staging remains separate at
 - Desktop UI to enable Conecta and authorize, list, and revoke clients;
 - end-to-end client → relay → Desktop → local MCP → VERA journey;
 - narrow VERA Clip channel, separate from general MCP access;
-- 58 relay tests and complete VERA Desktop packaging verified.
+- OAuth 2.1 discovery, dynamic registration, PKCE, access/refresh tokens, and
+  visible consent inside VERA Desktop;
+- the complete relay suite and VERA Desktop packaging verified.
 
 The production journey was verified with two ephemeral VERA installations:
 pairing, outbound WebSocket, real MCP reads, isolation, revocation,
 disconnection, and reconnection. The corpus remained local and test
 installations were revoked.
 
-OAuth 2.1, PKCE, and consent inside Vera Desktop are implemented and locally
-proven. Production KV and deployment, another person's persistent installation,
-and the beta security gates remain pending. The evidence for each milestone is
-recorded in the [implementation roadmap](docs/en/09-roadmap.md).
+OAuth 2.1, PKCE, and consent inside VERA Desktop are deployed. The production
+journey was verified with dynamic registration, local approval, access/refresh
+tokens, a real MCP request, and revocation. Each hosted client and catalog still
+needs its own real-interface test; a synthetic journey does not replace those
+reviews. Evidence is recorded in the
+[implementation roadmap](docs/en/09-roadmap.md).
 
-The current production route `https://conecta.mediafranca.net/v/<id>/mcp` is
-the manual per-installation pilot. Catalog publication requires the universal
-`https://conecta.mediafranca.net/mcp` entry point, where OAuth selects the
-authorized VERA. It is implemented in `0.3.0`, but not deployed yet.
+The recommended endpoint is `https://conecta.mediafranca.net/mcp`: OAuth selects
+the authorized VERA without copied secrets. The per-installation
+`https://conecta.mediafranca.net/v/<id>/mcp` bearer route remains as a deprecated
+fallback for clients that do not yet complete OAuth.
 
-### Planned compatibility
+### Compatibility
 
-- **Claude with a fixed header:** the bearer pilot is implemented and deployed;
-  it requires VERA Desktop 0.6.11 or later.
-- **ChatGPT:** the OAuth 2.1 flow is implemented; deployment and a real product
-  ceremony test remain.
-- **Other MCP clients:** depend on remote MCP with a fixed bearer or Conecta's
-  OAuth 2.1. Each client must be explicitly verified.
+- **Claude Code:** the CLI supports remote MCP and OAuth; the guide provides
+  add and login commands.
+- **Codex CLI:** the CLI supports Streamable HTTP, DCR, and OAuth login; the
+  guide provides a reproducible command.
+- **Hosted ChatGPT, Claude, and other catalogs:** infrastructure is ready; the
+  package still needs validation and publication in each real product.
+- **Clients without OAuth:** may temporarily use the legacy per-installation
+  bearer, revocable from VERA Desktop.
 
 ## Principles
 

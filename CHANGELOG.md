@@ -3,6 +3,24 @@
 Each release is described first in English and then in Spanish.
 Cada versión se describe primero en inglés y luego en español.
 
+## [0.3.2] — 2026-12-02
+
+### English
+
+- Rebuilds the public service page with Lucienne's exact light and dark tokens,
+  complete English/Spanish parity, an explicit request path, boundaries,
+  scenarios, repository ownership, and a clear operational footer.
+- Publishes verified Claude Code and Codex CLI setup commands and aligns the
+  usage, catalog, and README documentation with the deployed OAuth service.
+
+### Español
+
+- Reconstruye la página pública con los tokens claros y oscuros exactos de
+  Lucienne, paridad completa español/inglés, recorrido explícito, límites,
+  escenarios, responsabilidades por repositorio y pie operativo claro.
+- Publica comandos verificados para Claude Code y Codex CLI y alinea la guía,
+  la publicación en catálogos y los README con el servicio OAuth desplegado.
+
 ## [0.3.1] — 2026-12-02
 
 ### English
