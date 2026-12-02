@@ -3,6 +3,24 @@
 Each release is described first in English and then in Spanish.
 Cada versión se describe primero en inglés y luego en español.
 
+## [0.3.1] — 2026-12-02
+
+### English
+
+- Gives staging and production separate OAuth issuers, resource audiences, and
+  KV namespaces, so staging can prove the complete flow without minting tokens
+  for production.
+- Restricts dynamic OAuth metadata to the two deployed origins and fixes the
+  behaviour with an explicit staging discovery regression.
+
+### Español
+
+- Da a staging y producción emisores, audiencias de recurso y namespaces KV
+  OAuth separados, para que staging pruebe el recorrido completo sin emitir
+  tokens para producción.
+- Restringe los metadatos OAuth dinámicos a los dos orígenes desplegados y fija
+  el comportamiento con una regresión explícita de discovery en staging.
+
 ## [0.3.0] — 2026-12-02
 
 ### English
