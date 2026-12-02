@@ -1,10 +1,14 @@
-# Vera Conecta
+<p align="center">
+  <img src="docs/assets/vera-favicon.svg" width="112" alt="VERA">
+</p>
 
-[English](README.md)
+# VERA Conecta
 
-Vera Conecta es el puente comunitario entre una instalación local de
-[Vera](https://github.com/mediafranca/vera) y una inteligencia artificial que
-vive en Internet. Vera Desktop abre una conexión saliente hacia un relay
+*[English](README.md) · Español*
+
+VERA Conecta es el puente comunitario entre una instalación local de
+[VERA](https://github.com/mediafranca/vera) y una inteligencia artificial que
+vive en Internet. VERA Desktop abre una conexión saliente hacia un relay
 compartido de MediaFranca; la persona no instala Cloudflare, no compra un
 dominio, no abre puertos y no publica su biblioteca.
 
@@ -22,33 +26,33 @@ vuelta a esa fuente.
 
 | Nombre | Responsabilidad |
 |---|---|
-| **Vera** | Producto, biblioteca, autoridad, procedencia y políticas |
-| **Puerta MCP de Vera** | Capacidad nativa que publica herramientas y aplica permisos dentro de cada Vera |
-| **Vera Desktop** | Aplicación y host local; custodia secretos del sistema operativo |
+| **VERA** | Producto, biblioteca, autoridad, procedencia y políticas |
+| **Puerta MCP de VERA** | Capacidad nativa que publica herramientas y aplica permisos dentro de cada VERA |
+| **VERA Desktop** | Aplicación y host local; custodia secretos del sistema operativo |
 | **Conector de Conecta** | Componente de Desktop que mantiene el enlace saliente y traduce identidades remotas |
-| **Vera Conecta** | Servicio compartido que transporta solicitudes sin persistir el grafo |
-| **Plugin de Vera** | Paquete de catálogo que presenta Vera y enseña sus recorridos de conexión |
+| **VERA Conecta** | Servicio compartido que transporta solicitudes sin persistir el grafo |
+| **Plugin de VERA** | Paquete de catálogo que presenta VERA y enseña sus recorridos de conexión |
 | **Cliente de IA** | Participante externo con identidad, alcances y revocación propios |
 
-Los catálogos publican **Vera**. Conecta es la infraestructura remota que vuelve
+Los catálogos publican **VERA**. Conecta es la infraestructura remota que vuelve
 alcanzable su puerta MCP; no es otra biblioteca ni el dueño de sus herramientas.
 
 ```mermaid
 flowchart LR
     IA[ChatGPT, Claude u otro cliente MCP]
     Relay[conecta.mediafranca.net<br/>relay compartido]
-    Desktop[Vera Desktop<br/>conector local]
-    Grafo[(Vera local<br/>grafo soberano)]
+    Desktop[VERA Desktop<br/>conector local]
+    Grafo[(VERA local<br/>grafo soberano)]
 
     IA -->|HTTPS + credencial revocable| Relay
     Desktop -->|WebSocket saliente| Relay
     Desktop -->|MCP en loopback| Grafo
 ```
 
-El relay transporta solicitudes mientras Vera está conectada. No aloja una
+El relay transporta solicitudes mientras VERA está conectada. No aloja una
 copia del grafo, no recibe las claves de OpenAI o Anthropic y no compra
 inferencia. La suscripción y la conversación siguen perteneciendo al cliente de
-IA; la memoria, la autoridad y la procedencia permanecen en Vera.
+IA; la memoria, la autoridad y la procedencia permanecen en VERA.
 
 ## Para quién es cada documento
 
@@ -58,13 +62,13 @@ IA; la memoria, la autoridad y la procedencia permanecen en Vera.
 - **Desarrollo y revisión de seguridad:** [índice técnico](#documentación-técnica),
   specs Allium y ADR.
 - **Explicación pública y filosofía:**
-  [página canónica en Vera](https://vera.mediafranca.net/vera-conecta/).
+  [página canónica en VERA](https://vera.mediafranca.net/vera-conecta/).
 
 ## Dos maneras de participar
 
 ### Usar la versión publicada
 
-La vía simple es instalar Vera Desktop, activar Conecta y usar el servicio
+La vía simple es instalar VERA Desktop, activar Conecta y usar el servicio
 comunitario. No hace falta clonar ni compilar nada. Esta comunidad contribuye
 usando el sistema para fines reales, describiendo fricciones, contrastando sus
 promesas y abriendo conversaciones o reportes reproducibles.
@@ -86,7 +90,7 @@ de trabajo está en [CONTRIBUTING.es.md](CONTRIBUTING.es.md).
 ## Decisión de producto
 
 El camino predeterminado será el relay compartido de la comunidad en
-`conecta.mediafranca.net`. Cada Vera Desktop se enlaza con él por una conexión
+`conecta.mediafranca.net`. Cada VERA Desktop se enlaza con él por una conexión
 saliente. El autoalojamiento seguirá siendo posible para quien lo necesite, pero
 no será un requisito ni la experiencia inicial.
 
@@ -106,11 +110,11 @@ El relay opera en producción en
 - concesiones separadas por cliente, con lectura, escritura y borrado;
 - bearer manual de 90 días, mostrado una sola vez y revocable;
 - interfaz Desktop para activar Conecta, autorizar, listar y revocar clientes;
-- paso extremo a extremo cliente → relay → Desktop → MCP local → Vera;
-- canal estrecho para Vera Clip, separado del acceso MCP general;
-- 58 pruebas del relay y el empaquetado completo de Vera Desktop verificados.
+- paso extremo a extremo cliente → relay → Desktop → MCP local → VERA;
+- canal estrecho para VERA Clip, separado del acceso MCP general;
+- 58 pruebas del relay y el empaquetado completo de VERA Desktop verificados.
 
-El recorrido productivo se verificó con dos instalaciones Vera efímeras:
+El recorrido productivo se verificó con dos instalaciones VERA efímeras:
 emparejamiento, WebSocket saliente, lectura MCP real, aislamiento, revocación,
 desconexión y reconexión. El corpus permaneció local y las instalaciones de
 prueba fueron revocadas.
@@ -124,13 +128,13 @@ presenta como terminada ni como disponible para uso general.
 
 La ruta productiva actual `https://conecta.mediafranca.net/v/<id>/mcp` es el
 piloto manual por instalación. La publicación en catálogos requiere una entrada
-universal `https://conecta.mediafranca.net/mcp` donde OAuth seleccione la Vera
+universal `https://conecta.mediafranca.net/mcp` donde OAuth seleccione la VERA
 autorizada. Esa entrada todavía no está implementada.
 
 ### Compatibilidad prevista
 
 - **Claude con cabecera fija:** el piloto bearer está implementado y publicado;
-  requiere Vera Desktop 0.6.11 o posterior.
+  requiere VERA Desktop 0.6.11 o posterior.
 - **ChatGPT:** requiere el flujo OAuth 2.1 del hito M4; todavía no se ofrece como
   conexión de usuario final.
 - **Otros clientes MCP:** dependerá de que admitan MCP remoto con bearer fijo o
@@ -138,8 +142,8 @@ autorizada. Esa entrada todavía no está implementada.
 
 ## Principios
 
-1. La biblioteca permanece local y bajo autoridad de Vera.
-2. Vera inicia la conexión; nunca se abre un puerto doméstico.
+1. La biblioteca permanece local y bajo autoridad de VERA.
+2. VERA inicia la conexión; nunca se abre un puerto doméstico.
 3. El relay minimiza metadatos y no persiste páginas, bloques, prompts ni
    respuestas MCP.
 4. Cloudflare sí forma parte del trayecto y termina TLS: la promesa es
@@ -162,31 +166,23 @@ autorizada. Esa entrada todavía no está implementada.
 11. [Guía de uso](docs/11-guia-de-uso.md) · [English](docs/en/11-usage-guide.md)
 12. [Despliegue del servicio](docs/12-despliegue-del-servicio.md) · [English](docs/en/12-service-deployment.md)
 13. [ADR 0003 — autorización sin cuenta MediaFranca](docs/decisions/0003-autorizacion-sin-cuenta-mediafranca.md) · [English](docs/en/decisions/0003-oauth-without-mediafranca-account.md)
-14. [Publicación de Vera en catálogos](docs/13-publicacion-en-catalogos.md) · [English](docs/en/13-catalog-publication.md)
+14. [Publicación de VERA en catálogos](docs/13-publicacion-en-catalogos.md) · [English](docs/en/13-catalog-publication.md)
 15. [Internacionalización](docs/i18n.md) · [English](docs/en/i18n.md)
 16. [Versionado](VERSIONING.es.md) · [English](VERSIONING.md)
 
 ## Proyectos relacionados
 
-- [**Vera**](https://github.com/mediafranca/vera) gobierna el corpus, la
+- [**VERA**](https://github.com/mediafranca/vera) gobierna el corpus, la
   identidad, la procedencia y las operaciones locales.
-- [**Vera Conecta**](https://github.com/mediafranca/vera-conecta) transporta
+- [**VERA Conecta**](https://github.com/mediafranca/vera-conecta) transporta
   solicitudes autorizadas sin alojar el grafo.
-- [**Vera Clip**](https://github.com/mediafranca/vera-clip) captura selecciones
+- [**VERA Clip**](https://github.com/mediafranca/vera-clip) captura selecciones
   y artículos con una capacidad estrecha y revocable.
 
 Los tres repositorios comparten una frontera: ninguna comodidad de red puede
 convertirse en autoridad sobre la memoria. Sus contratos, versiones y pruebas
 evolucionan por separado, pero una integración se declara compatible sólo
 cuando el recorrido entre repositorios funciona extremo a extremo.
-
-## Una iniciativa de MediaFranca
-
-[![MediaFranca](https://raw.githubusercontent.com/mediafranca/mediafranca.github.io/refs/heads/main/assets/logo/mf.svg)](https://mediafranca.net/)
-
-Vera, Vera Conecta y Vera Clip son una iniciativa de
-[MediaFranca](https://mediafranca.net/): infraestructura convivencial para un
-conocimiento soberano, legible y portable.
 
 ## Desarrollo
 
@@ -200,9 +196,37 @@ No ejecutar `npm run deploy:production` ni asociar el dominio sin revisión de
 seguridad y autorización explícita. Los secretos se cargan mediante Wrangler;
 nunca se escriben en Git, ejemplos, issues o logs.
 
-[![CI](https://github.com/mediafranca/vera-conecta/actions/workflows/ci.yml/badge.svg)](https://github.com/mediafranca/vera-conecta/actions/workflows/ci.yml)
-[![Versión](https://img.shields.io/badge/version-0.2.0-blue)](CHANGELOG.md)
-[![Licencia](https://img.shields.io/github/license/mediafranca/vera-conecta)](LICENSE)
-[![Discusiones](https://img.shields.io/github/discussions/mediafranca/vera-conecta)](https://github.com/mediafranca/vera-conecta/discussions)
-[![Issues abiertos](https://img.shields.io/github/issues/mediafranca/vera-conecta)](https://github.com/mediafranca/vera-conecta/issues)
-[![Último commit](https://img.shields.io/github/last-commit/mediafranca/vera-conecta)](https://github.com/mediafranca/vera-conecta/commits/main)
+## Licencia
+
+VERA Conecta se publica bajo [GNU AGPL-3.0-only](LICENSE), coherente con VERA y
+VERA Clip.
+
+<p align="center">
+  <img src="docs/assets/raised-fist.svg" width="104" alt="Puño alzado">
+</p>
+
+<p align="center"><strong>Soberanía digital</strong></p>
+
+<p align="center">
+  <small>Puño alzado: Eugenio Hansen, OFS — trabajo propio,
+  <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, vía
+  <a href="https://commons.wikimedia.org/w/index.php?curid=65787095">Wikimedia Commons</a>.</small>
+</p>
+
+<div align="center">
+  <img src="https://raw.githubusercontent.com/mediafranca/mediafranca.github.io/refs/heads/main/assets/logo/mf.svg" width="72" alt="MediaFranca">
+  <p>
+    <a href="https://github.com/mediafranca/vera">VERA</a> ·
+    <a href="https://github.com/mediafranca/vera-conecta">VERA Conecta</a> ·
+    <a href="https://github.com/mediafranca/vera-clip">VERA Clip</a>
+  </p>
+  <p>Tres repositorios, una iniciativa de <a href="https://mediafranca.net/">MediaFranca</a>.</p>
+  <p>
+    <a href="https://github.com/mediafranca/vera-conecta/actions/workflows/ci.yml"><img src="https://github.com/mediafranca/vera-conecta/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+    <a href="https://github.com/mediafranca/vera-conecta/releases"><img src="https://img.shields.io/github/v/release/mediafranca/vera-conecta?include_prereleases" alt="GitHub release"></a>
+    <a href="LICENSE"><img src="https://img.shields.io/github/license/mediafranca/vera-conecta" alt="Licencia"></a>
+    <a href="https://github.com/mediafranca/vera-conecta/discussions"><img src="https://img.shields.io/github/discussions/mediafranca/vera-conecta" alt="Discusiones"></a>
+    <a href="https://github.com/mediafranca/vera-conecta/issues"><img src="https://img.shields.io/github/issues/mediafranca/vera-conecta" alt="Issues abiertos"></a>
+    <a href="https://github.com/mediafranca/vera-conecta/commits/main"><img src="https://img.shields.io/github/last-commit/mediafranca/vera-conecta" alt="Último commit"></a>
+  </p>
+</div>
