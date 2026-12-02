@@ -119,8 +119,10 @@ emparejamiento, WebSocket saliente, lectura MCP real, aislamiento, revocación,
 desconexión y reconexión. El corpus permaneció local y las instalaciones de
 prueba fueron revocadas.
 
-Todavía faltan OAuth 2.1, streaming HTTP completo, la prueba con una instalación
-persistente de otra persona y las puertas de seguridad de la beta.
+OAuth 2.1, PKCE y el consentimiento dentro de Vera Desktop ya están
+implementados y probados localmente. Faltan el KV y despliegue productivos, la
+prueba con una instalación persistente de otra persona y las puertas de
+seguridad de la beta.
 
 El estado y la evidencia de cada hito están separados en el
 [plan de implementación](docs/09-plan.md): una capacidad parcial en tests no se
@@ -129,16 +131,16 @@ presenta como terminada ni como disponible para uso general.
 La ruta productiva actual `https://conecta.mediafranca.net/v/<id>/mcp` es el
 piloto manual por instalación. La publicación en catálogos requiere una entrada
 universal `https://conecta.mediafranca.net/mcp` donde OAuth seleccione la VERA
-autorizada. Esa entrada todavía no está implementada.
+autorizada. Esa entrada está implementada en `0.3.0`, pero aún no desplegada.
 
 ### Compatibilidad prevista
 
 - **Claude con cabecera fija:** el piloto bearer está implementado y publicado;
   requiere VERA Desktop 0.6.11 o posterior.
-- **ChatGPT:** requiere el flujo OAuth 2.1 del hito M4; todavía no se ofrece como
-  conexión de usuario final.
+- **ChatGPT:** el flujo OAuth 2.1 está implementado; falta desplegarlo y probar
+  la ceremonia real del producto.
 - **Otros clientes MCP:** dependerá de que admitan MCP remoto con bearer fijo o
-  el OAuth que publicará Conecta. Cada cliente debe verificarse expresamente.
+  OAuth 2.1. Cada cliente debe verificarse expresamente.
 
 ## Principios
 

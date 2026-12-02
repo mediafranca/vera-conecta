@@ -7,10 +7,10 @@
 | Milestone | State | Available evidence | Required for closure |
 |---|---|---|---|
 | **M0** | usable contract, open questions | six Allium specs, three ADRs, and privacy contract | resolve target compatibility and turn remaining questions into decisions or tests |
-| **M1** | closed and surpassed | production and staging active; hibernatable link; two-installation isolation; 58 relay tests | preserve the journey as a regression test |
+| **M1** | closed and surpassed | production and staging active; hibernatable link; two-installation isolation; 64 relay tests | preserve the journey as a regression test |
 | **M2** | partial in production | per-client bearer, scopes, revocation, POST and DELETE, Desktop connector, and real reads with two ephemeral installations | real GET/SSE and fragmentation; another person's persistent installation; Inspector, Hermes, and final-client matrix |
 | **M3** | partial in tests | remote-to-local credential mapping, conservative classification, uncertain outcome, and no retry for delivered writes | end-to-end writes with network cuts, revision/diff, and verified attribution on a persistent installation |
-| **M4** | prior infrastructure, OAuth pending | domain, TLS, Worker, and decision to authorize without a MediaFranca account | universal `/mcp`, discovery, PKCE, consent in Vera, explicit selector, rotating refresh, revocation, and read-only beta |
+| **M4** | journey implemented and locally proven; deployment pending | universal `/mcp`, discovery, PKCE, Vera Desktop consent through `vera://`, refresh, logical revocation, and installation isolation | production KV, deployment, real ChatGPT and Claude tests, audit, and beta |
 
 “Partial” means that bounded code or evidence exists; it does not declare a
 milestone generally available. The test count fixes this baseline and must be
@@ -71,10 +71,10 @@ Output: attributed, revocable, idempotent writes.
 
 Output: limited beta with real participants.
 
-The first M4 cut exposes only `vera_quien_soy` and `vera_buscar`. Writes enter
-after isolation, expiration, refresh, and revocation are proven across two
-Veras. The universal entry point never selects an installation by mutable label
-or turns OAuth identity into authority over the corpus.
+The first M4 slice requests read and write because the publishable librarian
+practice includes both; local Vera retains final authority and may grant less.
+The universal entry point never selects an installation by mutable label or
+turns OAuth identity into authority over the corpus.
 
 ## M5 — optional federated notifications
 

@@ -3,6 +3,28 @@
 Each release is described first in English and then in Spanish.
 Cada versión se describe primero en inglés y luego en español.
 
+## [0.3.0] — 2026-12-02
+
+### English
+
+- Adds the universal `/mcp` endpoint with OAuth 2.1 discovery, dynamic client
+  registration, PKCE, short access tokens, refresh tokens, and resource-bound
+  routing through Cloudflare's maintained OAuth provider.
+- Opens Vera Desktop through `vera://`, shows the requesting client and scopes,
+  and requires the local owner to approve or deny before a token can be issued.
+- Keeps `/v/<id>/mcp` as a deprecated migration fallback and proves isolation,
+  PKCE, consent, token issuance, and an MCP round trip in workerd.
+
+### Español
+
+- Añade la entrada universal `/mcp` con discovery OAuth 2.1, registro dinámico,
+  PKCE, tokens de acceso breves, refresco y encaminamiento ligado al recurso
+  mediante el proveedor OAuth mantenido por Cloudflare.
+- Abre Vera Desktop mediante `vera://`, muestra cliente y alcances solicitados,
+  y exige aprobación o rechazo local antes de emitir un token.
+- Conserva `/v/<id>/mcp` como fallback de migración deprecado y prueba en
+  workerd aislamiento, PKCE, consentimiento, emisión y un recorrido MCP.
+
 ## [0.2.1] — 2026-12-02
 
 ### English

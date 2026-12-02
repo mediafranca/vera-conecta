@@ -7,10 +7,10 @@
 | Hito | Estado | Evidencia disponible | Falta para cerrarlo |
 |---|---|---|---|
 | **M0** | contrato utilizable, preguntas abiertas | seis specs Allium, tres ADR y contrato de privacidad | resolver compatibilidad objetivo y convertir las preguntas restantes en decisiones o pruebas |
-| **M1** | cerrado y superado | producción y staging activos; enlace hibernable; aislamiento de dos instalaciones; 58 pruebas del relay | conservar su recorrido como prueba de regresión |
+| **M1** | cerrado y superado | producción y staging activos; enlace hibernable; aislamiento de dos instalaciones; 64 pruebas del relay | conservar su recorrido como prueba de regresión |
 | **M2** | parcial en producción | bearer por cliente, scopes, revocación, POST y DELETE, conector Desktop y lectura real con dos instalaciones efímeras | GET/SSE y fragmentación reales; instalación persistente de otra persona; matriz Inspector, Hermes y clientes finales |
 | **M3** | parcial en tests | traducción remoto→credencial local, clasificación conservadora, resultado incierto y no-reintento de escrituras entregadas | escritura extremo a extremo con cortes de red, revisión/diff y atribución comprobada en una instalación persistente |
-| **M4** | infraestructura previa, OAuth pendiente | dominio, TLS, Worker y decisión de autorización sin cuenta MediaFranca | `/mcp` universal, discovery, PKCE, consentimiento en Vera, selector explícito, refresh rotatorio, revocación y beta de sólo lectura |
+| **M4** | recorrido implementado y probado localmente; despliegue pendiente | `/mcp` universal, discovery, PKCE, consentimiento en Vera Desktop mediante `vera://`, refresh, revocación lógica y aislamiento entre instalaciones | KV productivo, despliegue, prueba real en ChatGPT y Claude, auditoría y beta |
 
 «Parcial» significa que existe código o evidencia acotada; no declara el hito
 disponible para uso general. El número de pruebas fija este corte y debe
@@ -71,10 +71,10 @@ Salida: escritura atribuida, revocable e idempotente.
 
 Salida: beta limitada con participantes reales.
 
-El primer corte de M4 expone sólo `vera_quien_soy` y `vera_buscar`. La escritura
-entra después de comprobar aislamiento, expiración, refresh y revocación en dos
-Veras. La entrada universal nunca selecciona una instalación por una etiqueta
-mutable ni convierte la identidad OAuth en autoridad sobre el corpus.
+El primer corte de M4 solicita lectura y escritura porque el oficio bibliotecario
+publicable incluye ambas; Vera local conserva la autoridad final y puede
+conceder menos. La entrada universal nunca selecciona una instalación por una
+etiqueta mutable ni convierte la identidad OAuth en autoridad sobre el corpus.
 
 ## M5 — avisos federados opcionales
 

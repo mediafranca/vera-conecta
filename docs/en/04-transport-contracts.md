@@ -4,14 +4,14 @@
 
 ## Public MCP
 
-The implemented pilot receives each JSON-RPC message through a new POST and
-accepts DELETE to close a session. Clients must accept `application/json` and
-`text/event-stream`. **GET is not implemented at the edge yet**, so complete MCP
-Streamable HTTP compatibility is not claimed.
+The universal entry point is `/mcp`: it advertises OAuth 2.1 discovery, requires
+PKCE, and routes POST and DELETE to the authorized installation. Clients must
+accept `application/json` and `text/event-stream`. GET explicitly returns `405`
+while the server has no server-initiated notifications; Streamable HTTP permits
+that response and it avoids pretending an SSE channel exists.
 
-The catalog beta completes the transition: `/mcp` becomes universal, POST, GET,
-and DELETE follow transport session rules, and OAuth resolves the authorized
-installation. None becomes an invented REST API.
+The legacy `/v/<id>/mcp` route keeps POST and DELETE with a manual bearer during
+the migration window. None becomes an invented REST API.
 
 The server validates `Origin` for every connection. It accepts an explicit list
 of known clients, no `Origin` for conforming native clients, and origins

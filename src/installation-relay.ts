@@ -4,6 +4,8 @@ import { hashWithPepper, randomToken, timingSafeEqualStrings, verifyWithPepper }
 export interface Env {
   INSTALLATIONS: DurableObjectNamespace<InstallationRelay>;
   VERA_CONECTA_TOKEN_PEPPER: string;
+  OAUTH_KV: KVNamespace;
+  OAUTH_PROVIDER: unknown;
 }
 
 // specs/installation-link.allium § config
@@ -22,6 +24,7 @@ const VIGENCIA_DE_CREDENCIAL_DE_ACCESO_MS = 60 * 60_000;
 const VIGENCIA_DE_BEARER_MANUAL_MS = 90 * 24 * 60 * 60_000;
 const VENTANA_DE_REFRESCO_MS = 90 * 24 * 60 * 60_000;
 const BITS_ENTROPIA_CREDENCIAL = 256;
+const VIGENCIA_DE_SOLICITUD_OAUTH_MS = 10 * 60_000;
 const ALCANCES_VALIDOS = ["read", "write", "delete", "capture"] as const;
 type Alcance = (typeof ALCANCES_VALIDOS)[number];
 const EVIDENCIAS_VALIDAS = ["bearer_del_piloto", "confirmacion_en_desktop", "oauth_con_consentimiento_explicito"] as const;
@@ -135,6 +138,17 @@ interface ClienteRow extends Record<string, SqlStorageValue> {
   refresco_expira_en: number | null;
 }
 
+interface SolicitudOAuthRow extends Record<string, SqlStorageValue> {
+  request_id: string;
+  etiqueta_de_aplicacion: string;
+  alcances: string;
+  estado: "pendiente" | "aprobada" | "denegada" | "consumida" | "caducada";
+  creada_en: number;
+  expira_en: number;
+  instalacion_id_publico: string | null;
+  cliente_principal_id: string | null;
+}
+
 interface SesionMcpRow extends Record<string, SqlStorageValue> {
   identificador: string;
   cliente_principal_id: string;
@@ -229,6 +243,16 @@ export class InstallationRelay extends DurableObject<Env> {
       estado TEXT NOT NULL,
       retirada_en INTEGER
     )`);
+    sql.exec(`CREATE TABLE IF NOT EXISTS solicitudes_oauth (
+      request_id TEXT PRIMARY KEY,
+      etiqueta_de_aplicacion TEXT NOT NULL,
+      alcances TEXT NOT NULL,
+      estado TEXT NOT NULL,
+      creada_en INTEGER NOT NULL,
+      expira_en INTEGER NOT NULL,
+      instalacion_id_publico TEXT,
+      cliente_principal_id TEXT
+    )`);
     sql.exec(`CREATE TABLE IF NOT EXISTS sesiones_mcp (
       identificador TEXT PRIMARY KEY,
       cliente_principal_id TEXT NOT NULL,
@@ -271,6 +295,23 @@ export class InstallationRelay extends DurableObject<Env> {
     if (request.method === "POST" && url.pathname === "/internal/pairings/claim") {
       return this.reclamarDesafio(request);
     }
+    if (request.method === "POST" && url.pathname === "/internal/oauth-global/requests") {
+      return this.crearSolicitudOAuth(request);
+    }
+    const oauthGlobalMatch = url.pathname.match(/^\/internal\/oauth-global\/requests\/([^/]+)\/(status|details|decision)$/);
+    if (oauthGlobalMatch) {
+      const requestId = decodeURIComponent(oauthGlobalMatch[1]);
+      if (request.method === "GET" && oauthGlobalMatch[2] === "status") return this.estadoSolicitudOAuth(requestId);
+      if (request.method === "GET" && oauthGlobalMatch[2] === "details") return this.detalleSolicitudOAuth(requestId);
+      if (request.method === "POST" && oauthGlobalMatch[2] === "decision") {
+        return this.registrarDecisionOAuth(request, requestId);
+      }
+    }
+    const oauthConsumeMatch = url.pathname.match(/^\/internal\/oauth-global\/requests\/([^/]+)$/);
+    if (request.method === "DELETE" && oauthConsumeMatch) {
+      this.ctx.storage.sql.exec(`DELETE FROM solicitudes_oauth WHERE request_id = ?`, decodeURIComponent(oauthConsumeMatch[1]));
+      return json(200, { ok: true });
+    }
     if (request.method === "POST" && url.pathname === "/internal/provision") {
       return this.provisionar(request);
     }
@@ -289,6 +330,16 @@ export class InstallationRelay extends DurableObject<Env> {
     if (request.method === "POST" && url.pathname === "/internal/clients") {
       return this.autorizarCliente(request);
     }
+    const oauthInstalacionMatch = url.pathname.match(/^\/internal\/oauth\/requests\/([^/]+)(?:\/(decision))?$/);
+    if (oauthInstalacionMatch) {
+      const requestId = decodeURIComponent(oauthInstalacionMatch[1]);
+      if (request.method === "GET" && oauthInstalacionMatch[2] === undefined) {
+        return this.inspeccionarSolicitudOAuth(request, requestId);
+      }
+      if (request.method === "POST" && oauthInstalacionMatch[2] === "decision") {
+        return this.resolverSolicitudOAuth(request, requestId);
+      }
+    }
     if (request.method === "GET" && url.pathname === "/internal/clients") {
       return this.listarClientes(request);
     }
@@ -306,6 +357,12 @@ export class InstallationRelay extends DurableObject<Env> {
     }
     if (request.method === "POST" && url.pathname === "/internal/mcp") {
       return this.aceptarSolicitudMcp(request);
+    }
+    if (request.method === "POST" && url.pathname === "/internal/mcp/oauth") {
+      return this.aceptarSolicitudMcpOAuth(request);
+    }
+    if (request.method === "DELETE" && url.pathname === "/internal/mcp/oauth/close") {
+      return this.cerrarSesionMcpOAuth(request);
     }
     if (request.method === "DELETE" && url.pathname === "/internal/mcp") {
       return this.cerrarSesionMcpPorHeader(request);
@@ -647,6 +704,197 @@ export class InstallationRelay extends DurableObject<Env> {
     return json(200, { ok: true });
   }
 
+  private async crearSolicitudOAuth(request: Request): Promise<Response> {
+    const body = (await request.json().catch(() => null)) as {
+      etiqueta_de_aplicacion?: unknown;
+      alcances?: unknown;
+    } | null;
+    const etiqueta = body?.etiqueta_de_aplicacion;
+    const alcances = this.validarAlcances(body?.alcances);
+    if (typeof etiqueta !== "string" || etiqueta.trim() === "" || !alcances) {
+      return json(400, { error: "solicitud_oauth_invalida" });
+    }
+    const requestId = randomToken(BITS_ENTROPIA_CREDENCIAL);
+    const now = Date.now();
+    const expiraEn = now + VIGENCIA_DE_SOLICITUD_OAUTH_MS;
+    this.ctx.storage.sql.exec(
+      `INSERT INTO solicitudes_oauth
+         (request_id, etiqueta_de_aplicacion, alcances, estado, creada_en, expira_en)
+       VALUES (?, ?, ?, 'pendiente', ?, ?)`,
+      requestId,
+      etiqueta.trim().slice(0, 160),
+      alcances.join(","),
+      now,
+      expiraEn,
+    );
+    await this.scheduleNextAlarm();
+    return json(201, { request_id: requestId, expira_en: new Date(expiraEn).toISOString() });
+  }
+
+  private leerSolicitudOAuth(requestId: string): SolicitudOAuthRow | null {
+    const row = this.ctx.storage.sql
+      .exec<SolicitudOAuthRow>(`SELECT * FROM solicitudes_oauth WHERE request_id = ?`, requestId)
+      .toArray()[0] ?? null;
+    if (row && row.estado === "pendiente" && row.expira_en <= Date.now()) {
+      this.ctx.storage.sql.exec(
+        `UPDATE solicitudes_oauth SET estado = 'caducada' WHERE request_id = ? AND estado = 'pendiente'`,
+        requestId,
+      );
+      return { ...row, estado: "caducada" };
+    }
+    return row;
+  }
+
+  private estadoSolicitudOAuth(requestId: string): Response {
+    const row = this.leerSolicitudOAuth(requestId);
+    if (!row) return json(404, { error: "solicitud_oauth_no_encontrada" });
+    return json(200, { estado: row.estado });
+  }
+
+  private detalleSolicitudOAuth(requestId: string): Response {
+    const row = this.leerSolicitudOAuth(requestId);
+    if (!row) return json(404, { error: "solicitud_oauth_no_encontrada" });
+    return json(200, {
+      request_id: row.request_id,
+      etiqueta_de_aplicacion: row.etiqueta_de_aplicacion,
+      alcances: row.alcances.split(","),
+      estado: row.estado,
+      expira_en: new Date(row.expira_en).toISOString(),
+      instalacion_id_publico: row.instalacion_id_publico,
+      cliente_principal_id: row.cliente_principal_id,
+    });
+  }
+
+  private async registrarDecisionOAuth(request: Request, requestId: string): Promise<Response> {
+    const body = (await request.json().catch(() => null)) as {
+      decision?: unknown;
+      instalacion_id_publico?: unknown;
+      cliente_principal_id?: unknown;
+    } | null;
+    const row = this.leerSolicitudOAuth(requestId);
+    if (!row) return json(404, { error: "solicitud_oauth_no_encontrada" });
+    if (row.estado !== "pendiente") return json(409, { error: "solicitud_oauth_no_pendiente" });
+    const instalacionId = body?.instalacion_id_publico;
+    if (typeof instalacionId !== "string" || instalacionId === "") {
+      return json(400, { error: "instalacion_oauth_invalida" });
+    }
+    if (body?.decision === "denegar") {
+      const updated = this.ctx.storage.sql.exec(
+        `UPDATE solicitudes_oauth SET estado = 'denegada', instalacion_id_publico = ?
+         WHERE request_id = ? AND estado = 'pendiente'`,
+        instalacionId,
+        requestId,
+      );
+      if (updated.rowsWritten !== 1) return json(409, { error: "solicitud_oauth_no_pendiente" });
+      return json(200, { estado: "denegada" });
+    }
+    const principalId = body?.cliente_principal_id;
+    if (body?.decision !== "aprobar" || typeof principalId !== "string" || principalId === "") {
+      return json(400, { error: "decision_oauth_invalida" });
+    }
+    const updated = this.ctx.storage.sql.exec(
+      `UPDATE solicitudes_oauth
+       SET estado = 'aprobada', instalacion_id_publico = ?, cliente_principal_id = ?
+       WHERE request_id = ? AND estado = 'pendiente'`,
+      instalacionId,
+      principalId,
+      requestId,
+    );
+    if (updated.rowsWritten !== 1) return json(409, { error: "solicitud_oauth_no_pendiente" });
+    return json(200, { estado: "aprobada" });
+  }
+
+  private async inspeccionarSolicitudOAuth(request: Request, requestId: string): Promise<Response> {
+    const instalacion = await this.verificarSecretoDeAuthorization(request);
+    if (!instalacion) return json(401, { error: "credencial_de_enlace_invalida" });
+    const pairing = this.env.INSTALLATIONS.get(this.env.INSTALLATIONS.idFromName("pairing"));
+    const response = await pairing.fetch(`http://do/internal/oauth-global/requests/${encodeURIComponent(requestId)}/details`);
+    if (!response.ok) return response;
+    const body = await response.json() as Record<string, unknown>;
+    if (body.estado !== "pendiente") return json(409, { error: "solicitud_oauth_no_pendiente" });
+    return json(200, {
+      request_id: requestId,
+      etiqueta_de_aplicacion: body.etiqueta_de_aplicacion,
+      alcances: body.alcances,
+      expira_en: body.expira_en,
+    });
+  }
+
+  private async resolverSolicitudOAuth(request: Request, requestId: string): Promise<Response> {
+    const body = (await request.json().catch(() => null)) as {
+      prueba_de_secreto?: unknown;
+      decision?: unknown;
+    } | null;
+    const prueba = body?.prueba_de_secreto;
+    const instalacion = typeof prueba === "string" ? await this.verificarSecretoDeEnlace(prueba) : null;
+    if (!instalacion) return json(401, { error: "credencial_de_enlace_invalida" });
+    const pairing = this.env.INSTALLATIONS.get(this.env.INSTALLATIONS.idFromName("pairing"));
+    const detailsResponse = await pairing.fetch(
+      `http://do/internal/oauth-global/requests/${encodeURIComponent(requestId)}/details`,
+    );
+    if (!detailsResponse.ok) return detailsResponse;
+    const details = await detailsResponse.json() as Record<string, unknown>;
+    if (details.estado !== "pendiente" || !Array.isArray(details.alcances)) {
+      return json(409, { error: "solicitud_oauth_no_pendiente" });
+    }
+    if (body?.decision === "denegar") {
+      return pairing.fetch(`http://do/internal/oauth-global/requests/${encodeURIComponent(requestId)}/decision`, {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ decision: "denegar", instalacion_id_publico: instalacion.id_publico }),
+      });
+    }
+    if (body?.decision !== "aprobar") return json(400, { error: "decision_oauth_invalida" });
+    const alcances = this.validarAlcances(details.alcances);
+    const etiqueta = details.etiqueta_de_aplicacion;
+    if (!alcances || typeof etiqueta !== "string") return json(400, { error: "solicitud_oauth_invalida" });
+
+    const now = Date.now();
+    const expiraEn = now + VENTANA_DE_REFRESCO_MS;
+    const principalId = randomToken(BITS_ENTROPIA_CREDENCIAL);
+    this.ctx.storage.sql.exec(
+      `INSERT INTO clientes (principal_id, etiqueta_de_aplicacion, estado, creado_en, expira_en, refresco_expira_en)
+       VALUES (?, ?, 'autorizado', ?, ?, ?)`,
+      principalId,
+      etiqueta,
+      now,
+      expiraEn,
+      expiraEn,
+    );
+    this.ctx.storage.sql.exec(
+      `INSERT INTO concesiones (cliente_principal_id, alcances, otorgada_en, evidencia, estado)
+       VALUES (?, ?, ?, 'oauth_con_consentimiento_explicito', 'vigente')`,
+      principalId,
+      alcances.join(","),
+      now,
+    );
+    const decision = await pairing.fetch(
+      `http://do/internal/oauth-global/requests/${encodeURIComponent(requestId)}/decision`,
+      {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({
+          decision: "aprobar",
+          instalacion_id_publico: instalacion.id_publico,
+          cliente_principal_id: principalId,
+        }),
+      },
+    );
+    if (!decision.ok) {
+      this.ctx.storage.sql.exec(`DELETE FROM concesiones WHERE cliente_principal_id = ?`, principalId);
+      this.ctx.storage.sql.exec(`DELETE FROM clientes WHERE principal_id = ?`, principalId);
+      return decision;
+    }
+    await this.scheduleNextAlarm();
+    return json(200, { estado: "aprobada" });
+  }
+
+  private async verificarSecretoDeAuthorization(request: Request): Promise<InstalacionRow | null> {
+    const authorization = request.headers.get("authorization");
+    const secreto = authorization?.startsWith("Bearer ") ? authorization.slice("Bearer ".length) : null;
+    return secreto ? this.verificarSecretoDeEnlace(secreto) : null;
+  }
+
   // rule AutorizarCliente
   private async autorizarCliente(request: Request): Promise<Response> {
     const body = (await request.json().catch(() => null)) as {
@@ -879,7 +1127,17 @@ export class InstallationRelay extends DurableObject<Env> {
   // AutenticarSolicitud, EntregarSolicitud, VeraNoConectadaAlEntregar.
   // El rechazo se evalúa en el mismo orden que la spec declara las reglas:
   // cada motivo asume que los anteriores ya no aplican.
-  private async aceptarSolicitudMcp(request: Request): Promise<Response> {
+  private async aceptarSolicitudMcpOAuth(request: Request): Promise<Response> {
+    const principalId = request.headers.get("x-vera-oauth-principal");
+    const alcances = request.headers.get("x-vera-oauth-scopes")?.split(" ").filter(Boolean) ?? [];
+    if (!principalId) return this.respuestaMcpRechazada("no_autenticada");
+    return this.aceptarSolicitudMcp(request, { principalId, alcances });
+  }
+
+  private async aceptarSolicitudMcp(
+    request: Request,
+    oauth?: { principalId: string; alcances: string[] },
+  ): Promise<Response> {
     const bodyText = await request.text();
     const bytes = new TextEncoder().encode(bodyText).length;
 
@@ -900,7 +1158,9 @@ export class InstallationRelay extends DurableObject<Env> {
 
     const auth = request.headers.get("Authorization");
     const credencial = auth?.startsWith("Bearer ") ? auth.slice("Bearer ".length) : null;
-    const cliente = credencial ? await this.clientePorCredencialDeAcceso(credencial) : null;
+    const cliente = oauth
+      ? this.clienteOAuthVigente(oauth.principalId)
+      : credencial ? await this.clientePorCredencialDeAcceso(credencial) : null;
     if (!cliente) {
       return this.respuestaMcpRechazada("no_autenticada");
     }
@@ -917,7 +1177,7 @@ export class InstallationRelay extends DurableObject<Env> {
 
     const concesion = this.leerConcesion(cliente.principal_id);
     const alcancesConcedidos = (concesion?.alcances.split(",") ?? []) as Alcance[];
-    if (!alcancesConcedidos.includes(alcance)) {
+    if (!alcancesConcedidos.includes(alcance) || (oauth && !oauth.alcances.includes(alcance))) {
       return this.respuestaMcpRechazada("sin_alcance");
     }
 
@@ -1274,6 +1534,22 @@ export class InstallationRelay extends DurableObject<Env> {
     return json(200, { ok: true });
   }
 
+  private cerrarSesionMcpOAuth(request: Request): Response {
+    const principalId = request.headers.get("x-vera-oauth-principal");
+    const identificador = request.headers.get("Mcp-Session-Id");
+    if (!principalId || !this.clienteOAuthVigente(principalId)) return json(401, { error: "no_autenticada" });
+    if (!identificador) return json(400, { error: "falta_mcp_session_id" });
+    const resultado = this.ctx.storage.sql.exec(
+      `UPDATE sesiones_mcp SET estado = 'cerrada', cerrada_en = ?
+       WHERE identificador = ? AND estado = 'abierta' AND cliente_principal_id = ?`,
+      Date.now(),
+      identificador,
+      principalId,
+    );
+    if (resultado.rowsWritten === 0) return json(404, { error: "sesion_no_encontrada" });
+    return json(200, { ok: true });
+  }
+
   // rule CerrarSesionesAlTerminarElAcceso — se invoca desde revocarCliente y
   // desde el vencimiento de credencial en alarm(), los dos únicos lugares
   // donde termina el acceso de un cliente.
@@ -1342,6 +1618,21 @@ export class InstallationRelay extends DurableObject<Env> {
       }
     }
     return null;
+  }
+
+  private clienteOAuthVigente(principalId: string): ClienteRow | null {
+    const cliente = this.ctx.storage.sql
+      .exec<ClienteRow>(
+        `SELECT principal_id, etiqueta_de_aplicacion, estado, creado_en, expira_en, refresco_expira_en
+         FROM clientes WHERE principal_id = ? AND estado = 'autorizado'`,
+        principalId,
+      )
+      .toArray()[0] ?? null;
+    if (!cliente || !cliente.expira_en || cliente.expira_en <= Date.now()) return null;
+    const concesionVigente = this.ctx.storage.sql
+      .exec(`SELECT 1 FROM concesiones WHERE cliente_principal_id = ? AND estado = 'vigente'`, principalId)
+      .toArray().length > 0;
+    return concesionVigente ? cliente : null;
   }
 
   private leerSolicitudMcp(requestId: string): SolicitudMcpRow | null {
@@ -1565,6 +1856,10 @@ export class InstallationRelay extends DurableObject<Env> {
     const now = Date.now();
 
     this.ctx.storage.sql.exec(`UPDATE desafios SET estado = 'caducado' WHERE estado = 'pendiente' AND expira_en <= ?`, now);
+    this.ctx.storage.sql.exec(
+      `UPDATE solicitudes_oauth SET estado = 'caducada' WHERE estado = 'pendiente' AND expira_en <= ?`,
+      now,
+    );
 
     const abandonos = this.ctx.storage.sql
       .exec<InstalacionRow>(
@@ -1714,6 +2009,7 @@ export class InstallationRelay extends DurableObject<Env> {
       sql.exec(`SELECT 1 FROM instalacion WHERE estado = 'emparejando' LIMIT 1`).toArray().length > 0 ||
       sql.exec(`SELECT 1 FROM conexiones WHERE estado = 'activa' LIMIT 1`).toArray().length > 0 ||
       sql.exec(`SELECT 1 FROM secretos WHERE estado = 'solapado' LIMIT 1`).toArray().length > 0 ||
+      sql.exec(`SELECT 1 FROM solicitudes_oauth WHERE estado = 'pendiente' LIMIT 1`).toArray().length > 0 ||
       sql.exec(`SELECT 1 FROM clientes WHERE estado IN ('pendiente', 'autorizado', 'credencial_vencida') LIMIT 1`).toArray()
         .length > 0 ||
       sql.exec(`SELECT 1 FROM solicitudes_mcp WHERE estado = 'entregada' LIMIT 1`).toArray().length > 0;
