@@ -79,6 +79,23 @@ describe("OAuth universal de VERA Conecta", () => {
     expect(challengeResponse.headers.get("www-authenticate")).toContain("resource_metadata=");
   });
 
+  it("publica una identidad OAuth separada y coherente en staging", async () => {
+    const stagingOrigin = "https://vera-conecta-staging.mediafranca.workers.dev";
+    const metadata = await SELF.fetch(`${stagingOrigin}/.well-known/oauth-protected-resource/mcp`);
+    expect(metadata.status).toBe(200);
+    expect(await metadata.json()).toMatchObject({
+      resource: `${stagingOrigin}/mcp`,
+      authorization_servers: [stagingOrigin],
+    });
+
+    const authorization = await SELF.fetch(`${stagingOrigin}/.well-known/oauth-authorization-server`);
+    expect(authorization.status).toBe(200);
+    expect(await authorization.json()).toMatchObject({
+      issuer: stagingOrigin,
+      protected_resources: [`${stagingOrigin}/mcp`],
+    });
+  });
+
   it("completa PKCE sólo después de una decisión autenticada en VERA Desktop", async () => {
     const installation = await pair();
     const desktop = await openLink(installation);
