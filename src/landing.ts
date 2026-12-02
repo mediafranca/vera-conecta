@@ -26,45 +26,45 @@ type Copy = {
 
 const COPY: Record<Locale, Copy> = {
   es: {
-    description: "Vera Conecta transporta solicitudes autorizadas desde clientes de IA hacia una Vera que permanece en el equipo de su propietaria.",
-    ogDescription: "El relay compartido que vuelve alcanzable una Vera local sin alojar su biblioteca.",
-    lead: "Un puente opcional entre una Vera que permanece en tu equipo y los clientes MCP que viven en Internet.",
+    description: "VERA Conecta transporta solicitudes autorizadas desde clientes de IA hacia una VERA que permanece en el equipo de su propietaria.",
+    ogDescription: "El relay compartido que vuelve alcanzable una VERA local sin alojar su biblioteca.",
+    lead: "Un puente opcional entre una VERA que permanece en tu equipo y los clientes MCP que viven en Internet.",
     productionStatus: "Servicio comunitario disponible",
     stagingStatus: "Entorno de prueba activo",
-    productionDetail: "Este origen enlaza instalaciones Vera con clientes MCP autorizados por sus propietarias.",
+    productionDetail: "Este origen enlaza instalaciones VERA con clientes MCP autorizados por sus propietarias.",
     stagingDetail: "Este origen verifica el servicio antes de su publicación. No debe usarse todavía con bibliotecas reales.",
     statusLabel: "Estado del servicio",
     howTitle: "Cómo funciona",
-    howBody: "Vera Desktop abre una conexión saliente cifrada. No exige IP pública, puertos abiertos ni una cuenta de Cloudflare por persona.",
+    howBody: "VERA Desktop abre una conexión saliente cifrada. No exige IP pública, puertos abiertos ni una cuenta de Cloudflare por persona.",
     localTitle: "Qué permanece local",
-    localBody: "El corpus, sus objetos, su historia y las claves de los modelos permanecen en la Vera de su propietaria. El relay no los almacena.",
+    localBody: "El corpus, sus objetos, su historia y las claves de los modelos permanecen en la VERA de su propietaria. El relay no los almacena.",
     authorityTitle: "La URL no autoriza",
     authorityBody: "Cada cliente necesita una credencial separada y revocable. Conocer la dirección pública de una instalación no permite leerla ni modificarla.",
-    about: "Acerca de Vera Conecta",
+    about: "Acerca de VERA Conecta",
     code: "Código y especificaciones",
-    project: "Proyecto Vera",
+    project: "Proyecto VERA",
     language: "English",
     languageTarget: "en",
     version: "Versión",
   },
   en: {
-    description: "Vera Conecta carries authorized requests from AI clients to a Vera that remains on its owner's computer.",
-    ogDescription: "The shared relay that makes a local Vera reachable without hosting its library.",
-    lead: "An optional bridge between a Vera that remains on your computer and MCP clients that live on the Internet.",
+    description: "VERA Conecta carries authorized requests from AI clients to a VERA that remains on its owner's computer.",
+    ogDescription: "The shared relay that makes a local VERA reachable without hosting its library.",
+    lead: "An optional bridge between a VERA that remains on your computer and MCP clients that live on the Internet.",
     productionStatus: "Community service available",
     stagingStatus: "Test environment active",
-    productionDetail: "This origin links Vera installations with MCP clients authorized by their owners.",
+    productionDetail: "This origin links VERA installations with MCP clients authorized by their owners.",
     stagingDetail: "This origin verifies the service before publication. It must not yet be used with real libraries.",
     statusLabel: "Service status",
     howTitle: "How it works",
-    howBody: "Vera Desktop opens an encrypted outbound connection. It requires no public IP, open ports, or individual Cloudflare account.",
+    howBody: "VERA Desktop opens an encrypted outbound connection. It requires no public IP, open ports, or individual Cloudflare account.",
     localTitle: "What stays local",
-    localBody: "The corpus, its objects, its history, and model keys remain in the owner's Vera. The relay does not store them.",
+    localBody: "The corpus, its objects, its history, and model keys remain in the owner's VERA. The relay does not store them.",
     authorityTitle: "The URL does not authorize",
     authorityBody: "Each client needs a separate, revocable credential. Knowing an installation's public address does not allow anyone to read or modify it.",
-    about: "About Vera Conecta",
+    about: "About VERA Conecta",
     code: "Code and specifications",
-    project: "Vera project",
+    project: "VERA project",
     language: "Español",
     languageTarget: "es",
     version: "Version",
@@ -84,13 +84,13 @@ function page(hostname: string, locale: Locale): string {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
 <meta name="description" content="${copy.description}">
-<meta property="og:title" content="Vera Conecta">
+<meta property="og:title" content="VERA Conecta">
 <meta property="og:description" content="${copy.ogDescription}">
 <link rel="alternate" hreflang="es" href="/?lang=es">
 <link rel="alternate" hreflang="en" href="/?lang=en">
 <link rel="alternate" hreflang="x-default" href="/?lang=es">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='14' fill='%23262626'/%3E%3Cpath d='M24.5 27L50 73L75.5 27' fill='none' stroke='%23F1F0EC' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='24.5' cy='27' r='8' fill='%23F1F0EC'/%3E%3Ccircle cx='50' cy='73' r='8' fill='%23F1F0EC'/%3E%3Ccircle cx='75.5' cy='27' r='8' fill='%23F1F0EC'/%3E%3C/svg%3E">
-<title>Vera Conecta</title>
+<title>VERA Conecta</title>
 <style>
   :root { color-scheme: light dark; --bg: #e6ebe9; --bg-raised: #e8ebf1; --text: #454f6e; --text-dim: #6b7080; --rule: #d1d1d2; --accent: #a84a0b; font-family: "IBM Plex Sans", system-ui, sans-serif; }
   @media (prefers-color-scheme: dark) { :root { --bg: #2e0024; --bg-raised: #351725; --text: #cde0cf; --text-dim: #a4a696; --rule: #24001c; --accent: #ee895d; } }
@@ -98,7 +98,7 @@ function page(hostname: string, locale: Locale): string {
   body { margin: 0; background: var(--bg); color: var(--text); font-size: 1rem; line-height: 1.55; }
   main { width: min(100% - 2rem, 62rem); margin: 0 auto; padding: clamp(3rem, 9vw, 8rem) 0 3rem; }
   header { max-width: 49rem; }
-  .brand { width: 4rem; height: 4rem; margin-bottom: 1.5rem; border-radius: 0.7rem; }
+  .brand { width: 6.25rem; height: 6.25rem; margin-bottom: 1.5rem; color: var(--text); }
   h1 { margin: 0 0 1.25rem; font-size: clamp(2.4rem, 8vw, 5.7rem); font-weight: 400; letter-spacing: -0.045em; line-height: 0.95; }
   .lead { max-width: 42rem; margin: 0; font-size: clamp(1.16rem, 2.5vw, 1.5rem); line-height: 1.38; }
   .status { display: grid; grid-template-columns: minmax(10rem, 1fr) 3fr; gap: 1.5rem; margin: clamp(3rem, 7vw, 6rem) 0 0; padding: 1rem 0; border-block: 1px solid var(--rule); background: var(--bg-raised); }
@@ -118,8 +118,8 @@ function page(hostname: string, locale: Locale): string {
 <body>
 <main>
   <header>
-    <svg class="brand" viewBox="0 0 100 100" role="img" aria-label="Vera"><rect width="100" height="100" rx="14" fill="#262626"/><path d="M24.5 27 L50 73 L75.5 27" fill="none" stroke="#F1F0EC" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="24.5" cy="27" r="8" fill="#F1F0EC"/><circle cx="50" cy="73" r="8" fill="#F1F0EC"/><circle cx="75.5" cy="27" r="8" fill="#F1F0EC"/></svg>
-    <h1>Vera Conecta</h1>
+    <svg class="brand" viewBox="0 0 24 24" role="img" aria-label="VERA"><path d="M5.88 6.48 12 17.52 18.12 6.48" fill="none" stroke="currentColor" stroke-width="0.84" stroke-linecap="round" stroke-linejoin="round"/><circle cx="5.88" cy="6.48" r="1.92" fill="currentColor"/><circle cx="12" cy="17.52" r="1.92" fill="currentColor"/><circle cx="18.12" cy="6.48" r="1.92" fill="currentColor"/></svg>
+    <h1>VERA Conecta</h1>
     <p class="lead">${copy.lead}</p>
   </header>
   <div class="status" aria-label="${copy.statusLabel}"><p><strong>${status}</strong></p><p>${detail}</p></div>
