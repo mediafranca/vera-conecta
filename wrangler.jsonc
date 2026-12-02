@@ -22,8 +22,7 @@
   },
   "kv_namespaces": [
     {
-      "binding": "OAUTH_KV",
-      "id": "00000000000000000000000000000000"
+      "binding": "OAUTH_KV"
     }
   ],
   "exports": {
@@ -51,8 +50,7 @@
       },
       "kv_namespaces": [
         {
-          "binding": "OAUTH_KV",
-          "id": "11111111111111111111111111111111"
+          "binding": "OAUTH_KV"
         }
       ]
     }
