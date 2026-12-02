@@ -10,7 +10,7 @@ describe("página pública en la raíz", () => {
     expect(response.headers.get("vary")).toBe("accept-language");
     expect(response.headers.get("content-security-policy")).toContain("default-src 'none'");
     const body = await response.text();
-    expect(body).toContain("Vera Conecta");
+    expect(body).toContain("VERA Conecta");
     expect(body).toContain("Entorno de prueba activo");
     expect(body).toContain("El corpus, sus objetos, su historia");
     expect(body).toContain("La URL no autoriza");
@@ -18,7 +18,7 @@ describe("página pública en la raíz", () => {
     expect(body).toContain('rel="icon"');
     expect(body).toContain('name="description"');
     expect(body).toContain('hreflang="en"');
-    expect(body).toContain("Versión 0.2.0");
+    expect(body).toContain("Versión 0.2.1");
     expect(body).not.toContain("<script");
   });
 
@@ -32,7 +32,7 @@ describe("página pública en la raíz", () => {
     expect(body).toContain("Test environment active");
     expect(body).toContain("What stays local");
     expect(body).toContain('href="/?lang=es"');
-    expect(body).toContain("Version 0.2.0");
+    expect(body).toContain("Version 0.2.1");
   });
 
   it("el parámetro de idioma prevalece sobre Accept-Language", async () => {

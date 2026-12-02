@@ -3,6 +3,20 @@
 Each release is described first in English and then in Spanish.
 Cada versión se describe primero en inglés y luego en español.
 
+## [0.2.1] — 2026-12-02
+
+### English
+
+- Aligns VERA Conecta with the VERA family identity: uppercase product name,
+  adaptive VERA mark, digital-sovereignty footer, MediaFranca authorship,
+  license, releases, CI, community, and repository activity.
+
+### Español
+
+- Alinea VERA Conecta con la identidad de la familia VERA: nombre del producto
+  en altas, isotipo adaptable, pie de soberanía digital, autoría de
+  MediaFranca, licencia, releases, CI, comunidad y actividad del repositorio.
+
 ## [0.2.0] — 2026-11-29
 
 ### English
