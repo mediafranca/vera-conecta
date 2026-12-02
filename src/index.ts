@@ -13,8 +13,11 @@ export type { Env };
 export { InstallationRelay };
 
 const PAIRING_OBJECT_NAME = "pairing";
-const RESOURCE = "https://conecta.mediafranca.net/mcp";
-const ISSUER = "https://conecta.mediafranca.net";
+const ALLOWED_ORIGINS = new Set([
+  "https://conecta.mediafranca.net",
+  "https://vera-conecta-staging.mediafranca.workers.dev",
+  "https://vera-conecta.test",
+]);
 
 type OAuthProps = {
   installationId: string;
@@ -308,21 +311,38 @@ const relayHandler = {
   },
 } satisfies ExportedHandler<OAuthEnv>;
 
-export default new OAuthProvider<Env>({
-  apiRoute: "/mcp",
-  apiHandler: oauthMcpHandler,
-  defaultHandler: relayHandler as ExportedHandler<Env>,
-  authorizeEndpoint: "/authorize",
-  tokenEndpoint: "/oauth/token",
-  clientRegistrationEndpoint: "/register",
-  accessTokenTTL: 60 * 60,
-  refreshTokenTTL: 90 * 24 * 60 * 60,
-  scopesSupported: ["read", "write", "delete"],
-  resourceMetadata: {
-    resource: RESOURCE,
-    authorization_servers: [ISSUER],
-    resource_name: "VERA",
+const providers = new Map<string, OAuthProvider<Env>>();
+
+function providerFor(origin: string): OAuthProvider<Env> | undefined {
+  if (!ALLOWED_ORIGINS.has(origin)) return undefined;
+  let provider = providers.get(origin);
+  if (provider) return provider;
+  provider = new OAuthProvider<Env>({
+    apiRoute: "/mcp",
+    apiHandler: oauthMcpHandler,
+    defaultHandler: relayHandler as ExportedHandler<Env>,
+    authorizeEndpoint: "/authorize",
+    tokenEndpoint: "/oauth/token",
+    clientRegistrationEndpoint: "/register",
+    accessTokenTTL: 60 * 60,
+    refreshTokenTTL: 90 * 24 * 60 * 60,
+    scopesSupported: ["read", "write", "delete"],
+    resourceMetadata: {
+      resource: `${origin}/mcp`,
+      authorization_servers: [origin],
+      resource_name: "VERA",
+    },
+    requiredScopes: ["read", "write"],
+    clientIdMetadataDocumentEnabled: true,
+  });
+  providers.set(origin, provider);
+  return provider;
+}
+
+export default {
+  fetch(request: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
+    const provider = providerFor(new URL(request.url).origin);
+    if (!provider) return Promise.resolve(json(404, { error: "unknown_origin" }));
+    return provider.fetch(request, env, ctx);
   },
-  requiredScopes: ["read", "write"],
-  clientIdMetadataDocumentEnabled: true,
-});
+} satisfies ExportedHandler<Env>;

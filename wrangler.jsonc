@@ -3,7 +3,9 @@
   "name": "vera-conecta",
   "main": "src/index.ts",
   "compatibility_date": "2026-08-15",
-  "compatibility_flags": ["global_fetch_strictly_public"],
+  "compatibility_flags": [
+    "global_fetch_strictly_public"
+  ],
   "workers_dev": false,
   "preview_urls": false,
   "routes": [
@@ -22,7 +24,8 @@
   },
   "kv_namespaces": [
     {
-      "binding": "OAUTH_KV"
+      "binding": "OAUTH_KV",
+      "id": "4ead94fee83e4492855015d952ef28d7"
     }
   ],
   "exports": {
@@ -50,7 +53,8 @@
       },
       "kv_namespaces": [
         {
-          "binding": "OAUTH_KV"
+          "binding": "OAUTH_KV",
+          "id": "9721b8e8da2f4ad48039d073d8153dda"
         }
       ]
     }
