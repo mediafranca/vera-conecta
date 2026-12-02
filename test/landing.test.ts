@@ -18,7 +18,7 @@ describe("página pública en la raíz", () => {
     expect(body).toContain('rel="icon"');
     expect(body).toContain('name="description"');
     expect(body).toContain('hreflang="en"');
-    expect(body).toContain("Versión 0.2.1");
+    expect(body).toContain("Versión 0.3.0");
     expect(body).not.toContain("<script");
   });
 
@@ -32,7 +32,7 @@ describe("página pública en la raíz", () => {
     expect(body).toContain("Test environment active");
     expect(body).toContain("What stays local");
     expect(body).toContain('href="/?lang=es"');
-    expect(body).toContain("Version 0.2.1");
+    expect(body).toContain("Version 0.3.0");
   });
 
   it("el parámetro de idioma prevalece sobre Accept-Language", async () => {

@@ -40,9 +40,9 @@ código del Worker, secretos de Wrangler o configuración de una instalación.
 | Capa | Implementado | Puerta siguiente | Exigencia de catálogo |
 |---|---|---|---|
 | Vera | herramientas MCP gobernadas y anotaciones base | auditar operaciones mixtas | títulos, schemas y efectos exactos por herramienta |
-| Vera Desktop | enlace saliente, custodia segura, clientes y revocación | consentimiento OAuth y selector de Vera | conexión y revocación comprensibles |
-| Vera Conecta | relay por instalación, bearer piloto, aislamiento | `/mcp` universal + OAuth 2.1 + GET | HTTPS estable, discovery, PKCE y scopes |
-| Plugin de Vera | paquete, iconos, skill y casos de revisión | demo y validación contra endpoint real | ZIP/repo, legales, soporte y evidencia |
+| Vera Desktop | enlace saliente, custodia segura, clientes, revocación y decisión OAuth mediante enlace `vera://` | probar el paquete instalado | conexión y revocación comprensibles |
+| Vera Conecta | relay por instalación, bearer legado, `/mcp` universal, discovery, PKCE, refresh y aislamiento | desplegar y probar clientes reales | HTTPS estable, discovery, PKCE y scopes |
+| Plugin de Vera | paquete, skill y MCP universal | iconos, demo y validación contra endpoint real | ZIP/repo, legales, soporte y evidencia |
 
 ## Endpoint universal
 
@@ -68,9 +68,9 @@ catálogo y un bearer fijo no es la ceremonia pública de incorporación.
 
 ## Puertas antes de enviar
 
-1. Completar `/mcp`, OAuth, PKCE, discovery y selección explícita de Vera.
-2. Abrir la primera beta sólo con `vera_quien_soy` y `vera_buscar`.
-3. Probar dos instalaciones, revocación, desconexión y expiración/refresh.
+1. Desplegar `/mcp`, OAuth, PKCE, discovery y selección explícita de Vera.
+2. Probar dos instalaciones, revocación, desconexión y expiración/refresh.
+3. Ejecutar el recorrido real en ChatGPT y Claude; uno no prueba al otro.
 4. Habilitar escritura sólo después; entonces probar resultado incierto y
    no-reintento ante cortes de red.
 5. Mantener una Vera de demostración con datos sintéticos y reinicio controlado.

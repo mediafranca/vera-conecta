@@ -1,6 +1,6 @@
 {
   "name": "vera-conecta",
-  "version": "0.2.1",
+  "version": "0.3.0",
   "private": true,
   "type": "module",
   "description": "Relay soberano entre clientes MCP remotos y Vera Desktop",
@@ -27,5 +27,8 @@
     "workerd@1.20260815.1": true,
     "workerd@1.20260831.1": true,
     "esbuild@0.28.1": true
+  },
+  "dependencies": {
+    "@cloudflare/workers-oauth-provider": "^1.4.0"
   }
 }

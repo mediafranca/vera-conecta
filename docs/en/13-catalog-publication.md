@@ -39,9 +39,9 @@ Wrangler secrets, or installation configuration.
 | Layer | Implemented | Next gate | Catalog requirement |
 |---|---|---|---|
 | Vera | governed MCP tools and base annotations | audit mixed operations | exact title, schema, and effect per tool |
-| Vera Desktop | outbound link, secure custody, clients, and revocation | OAuth consent and Vera selector | understandable connection and revocation |
-| Vera Conecta | per-installation relay, pilot bearer, isolation | universal `/mcp` + OAuth 2.1 + GET | stable HTTPS, discovery, PKCE, and scopes |
-| Vera plugin | package, icons, skill, and review cases | demo and real-endpoint validation | ZIP/repo, legal pages, support, and evidence |
+| Vera Desktop | outbound link, secure custody, clients, revocation, and OAuth decisions through `vera://` | test the installed package | understandable connection and revocation |
+| Vera Conecta | per-installation relay, legacy bearer, universal `/mcp`, discovery, PKCE, refresh, and isolation | deploy and test real clients | stable HTTPS, discovery, PKCE, and scopes |
+| Vera plugin | package, skill, and universal MCP | icons, demo, and real-endpoint validation | ZIP/repo, legal pages, support, and evidence |
 
 ## Universal endpoint
 
@@ -67,9 +67,9 @@ fixed bearer is not the public onboarding ceremony.
 
 ## Gates before submission
 
-1. Complete `/mcp`, OAuth, PKCE, discovery, and explicit Vera selection.
-2. Open the first beta only with `vera_quien_soy` and `vera_buscar`.
-3. Test two installations, revocation, disconnection, expiration, and refresh.
+1. Deploy `/mcp`, OAuth, PKCE, discovery, and explicit Vera selection.
+2. Test two installations, revocation, disconnection, expiration, and refresh.
+3. Run the real journey in ChatGPT and Claude; one does not prove the other.
 4. Enable writes only afterward; then test uncertain outcomes and no retry under
    network cuts.
 5. Maintain a demonstration Vera with synthetic data and controlled reset.

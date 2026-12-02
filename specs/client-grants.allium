@@ -169,6 +169,28 @@ entity Concesion {
     }
 }
 
+entity SolicitudOAuth {
+    -- Ceremonia efímera que enlaza el navegador del cliente con una decisión
+    -- local en Vera Desktop. El identificador es opaco: no ubica ni autoriza
+    -- una instalación por sí solo.
+    request_id: String
+    etiqueta_de_aplicacion: String
+    alcances: Set<Alcance>
+    estado: pendiente | aprobada | denegada | caducada | consumida
+    creada_en: Timestamp
+    expira_en: Timestamp
+    instalacion: enlace/Instalacion? when estado = aprobada | denegada | consumida
+    cliente: ClienteAutorizado? when estado = aprobada | consumida
+
+    transitions estado {
+        pendiente -> aprobada
+        pendiente -> denegada
+        pendiente -> caducada
+        aprobada -> consumida
+        terminal: denegada, caducada, consumida
+    }
+}
+
 ------------------------------------------------------------
 -- Config
 ------------------------------------------------------------
@@ -187,6 +209,72 @@ config {
 ------------------------------------------------------------
 
 -- Autorizar --------------------------------------------------------------
+
+rule IniciarSolicitudOAuth {
+    when: ClienteIniciaOAuth(etiqueta_de_aplicacion, alcances)
+    requires: alcances.count > 0
+    ensures:
+        SolicitudOAuth.created(
+            request_id: identificador_opaco(config.bits_de_entropia_credencial),
+            etiqueta_de_aplicacion: etiqueta_de_aplicacion,
+            alcances: alcances,
+            estado: pendiente,
+            creada_en: now,
+            expira_en: now + config.vigencia_de_autorizacion_pendiente
+        )
+}
+
+rule DesktopApruebaSolicitudOAuth {
+    when: DesktopDecideOAuth(instalacion, solicitud, aprobar, prueba_de_secreto)
+    requires: solicitud.estado = pendiente
+    requires: solicitud.expira_en > now
+    requires: verifica(prueba_de_secreto, instalacion.secreto_vigente)
+    ensures:
+        let cliente = ClienteAutorizado.created(
+            instalacion: instalacion,
+            principal_id: identificador_opaco(config.bits_de_entropia_credencial),
+            etiqueta_de_aplicacion: solicitud.etiqueta_de_aplicacion,
+            estado: autorizado,
+            creado_en: now,
+            expira_en: now + config.ventana_de_refresco,
+            hash_de_credencial: null,
+            hash_de_refresco: null,
+            refresco_expira_en: now + config.ventana_de_refresco
+        )
+        Concesion.created(
+            cliente: cliente,
+            alcances: solicitud.alcances,
+            otorgada_en: now,
+            evidencia: oauth_con_consentimiento_explicito,
+            estado: vigente
+        )
+        solicitud.estado = aprobada
+        solicitud.instalacion = instalacion
+        solicitud.cliente = cliente
+}
+
+rule DesktopDeniegaSolicitudOAuth {
+    when: DesktopDecideOAuth(instalacion, solicitud, denegar, prueba_de_secreto)
+    requires: solicitud.estado = pendiente
+    requires: verifica(prueba_de_secreto, instalacion.secreto_vigente)
+    ensures:
+        solicitud.estado = denegada
+        solicitud.instalacion = instalacion
+}
+
+rule CompletarSolicitudOAuth {
+    when: ClienteCompletaOAuth(solicitud)
+    requires: solicitud.estado = aprobada
+    ensures:
+        solicitud.estado = consumida
+}
+
+rule SolicitudOAuthCaduca {
+    when: solicitud: SolicitudOAuth.expira_en <= now
+    requires: solicitud.estado = pendiente
+    ensures:
+        solicitud.estado = caducada
+}
 
 rule AutorizarCliente {
     when: DesktopAutorizaCliente(instalacion, etiqueta_de_aplicacion, alcances, evidencia)

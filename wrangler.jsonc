@@ -3,6 +3,7 @@
   "name": "vera-conecta",
   "main": "src/index.ts",
   "compatibility_date": "2026-08-15",
+  "compatibility_flags": ["global_fetch_strictly_public"],
   "workers_dev": false,
   "preview_urls": false,
   "routes": [
@@ -19,6 +20,12 @@
       }
     ]
   },
+  "kv_namespaces": [
+    {
+      "binding": "OAUTH_KV",
+      "id": "00000000000000000000000000000000"
+    }
+  ],
   "exports": {
     "InstallationRelay": {
       "type": "durable-object",
@@ -41,7 +48,13 @@
             "class_name": "InstallationRelay"
           }
         ]
-      }
+      },
+      "kv_namespaces": [
+        {
+          "binding": "OAUTH_KV",
+          "id": "11111111111111111111111111111111"
+        }
+      ]
     }
   }
 }
